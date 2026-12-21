@@ -1,0 +1,47 @@
+:root{--paper:#fbf9f6;--ink:#191817;--ink2:#5c5751;--hair:#e3ddd5;--accent:#24483c;--soft:#eef2ef;--warn:#a9772a;--high:#8c2f22;
+--display:"Amiri",Georgia,serif;--text:"IBM Plex Sans Arabic",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.page{max-width:1080px;margin:0 auto;padding:0 40px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:24px 0;border-bottom:1px solid var(--hair)}
+.wordmark{font-family:var(--display);font-size:23px;text-decoration:none}
+.top nav{display:flex;gap:26px;font-size:14px;color:var(--ink2)}
+.top nav a{text-decoration:none}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+h1{font-family:var(--display);font-weight:400;font-size:56px;line-height:1.25;margin:64px 0 22px;letter-spacing:-.01em;max-width:20ch}
+h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 26px}
+h3{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 10px}
+.lede{font-size:19px;line-height:2;max-width:46ch;margin:0 0 34px}
+.enter{display:inline-flex;align-items:center;gap:10px;color:var(--accent);text-decoration:none;font-weight:600;font-size:16px;border-bottom:1px solid var(--accent);padding-bottom:3px}
+section{padding:54px 0;border-top:1px solid var(--hair)}
+.kicker{font-size:12.5px;letter-spacing:.14em;color:var(--ink2);margin:0 0 14px;text-transform:uppercase}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.creds{display:grid;gap:0;margin:0}
+.creds div{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.creds dt{color:var(--ink2);font-size:13.5px}
+.creds dd{margin:0;font-size:15.5px}
+.areas{counter-reset:a;margin:0;padding:0;list-style:none}
+.areas li{counter-increment:a;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.areas li::before{content:counter(a,decimal-leading-zero);font-size:13px;color:var(--accent);font-weight:600}
+.areas b{font-weight:600;font-size:17px;display:block;margin-bottom:2px}
+.areas span{color:var(--ink2);font-size:14.5px}
+.steps{margin:0;padding:0;list-style:none}
+.steps li{padding:16px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:140px 1fr;gap:18px;font-size:15.5px}
+.steps li b{font-weight:600;color:var(--accent);font-size:13.5px}
+.by{font-size:13.5px;color:var(--ink2)}
+footer{border-top:1px solid var(--hair);padding:26px 0 54px;display:flex;justify-content:space-between;gap:20px;color:var(--ink2);font-size:13.5px;flex-wrap:wrap}
+.twin{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--soft);padding:24px 26px}
+.twin p{margin:0;font-size:15px}
+.twin a{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent);white-space:nowrap}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--hair)}
+.plan{padding:30px 30px 30px 0;border-bottom:1px solid var(--hair)}
+.plan + .plan{border-inline-start:1px solid var(--hair);padding-inline-start:34px}
+.amount{font-family:var(--display);font-size:44px;line-height:1.1;margin:10px 0 2px}
+.amount small{font-family:var(--text);font-size:14px;color:var(--ink2)}
+.per{font-size:13px;color:var(--ink2);margin-bottom:18px}
+.plan ul{margin:0;padding:0;list-style:none}
+.plan li{padding:9px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.plan li:last-child{border-bottom:0}
+.pick{display:inline-block;margin-top:16px;font-size:14px;color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none}
+@media(max-width:760px){.page{padding:0 22px}h1{font-size:34px;margin:36px 0 16px}h2{font-size:24px}.two,.plans{grid-template-columns:1fr;gap:0}.plan+.plan{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--hair)}.steps li,.creds div{grid-template-columns:1fr;gap:4px}.top nav{display:none}.twin{grid-template-columns:1fr;gap:12px}}
