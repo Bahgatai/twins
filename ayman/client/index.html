@@ -105,7 +105,7 @@ async function loadAllowance(){
     const s=await api("/rest/v1/rpc/allowance_state",{method:"POST",body:JSON.stringify({p_office:AYMAN})});
     const el=document.getElementById("allowance"), cl=document.getElementById("countline");
     if(!s||s.plan==null){ el.textContent=""; cl.textContent="يُحسب الطلب من رصيد الاشتراك"; return; }
-    el.innerHTML=`<span class="badge ${s.at_limit?"amber":""}">متبقي ${ar(s.left)} من ${ar(s.allowance)} طلبًا هذا الشهر</span>`;
+    el.innerHTML=`<span class="badge ${s.at_limit?"amber":""}">متبقي ${ar(s.left)} من ${ar(s.allowance)} هذا الشهر</span>`;
     const ov=s.overage||{};
     cl.textContent = s.at_limit ? `بلغت الحد · الطلب التالي استشارة بـ${ar(ov.consultation)} جنيه، تُعرض قبل الإرسال`
                                 : `هذا الطلب يُحسب من رصيدك · متبقي ${ar(s.left)}`;
@@ -146,7 +146,7 @@ async function openReq(r){
   const subject=(r.answers&&(r.answers.subject||r.answers.q1))||"طلب";
   box.innerHTML=`
     <h3 style="margin:0 0 4px;font-size:17px;font-weight:600">${esc(subject)}</h3>
-    <div class="muted" style="font-size:12.5px;margin-bottom:14px">فُتح ${new Date(r.created_at).toLocaleDateString("ar-EG")} · ${ar(msgs.length)} رسالة · آخر حالة: ${esc(lastState)}</div>
+    <div class="muted" style="font-size:12.5px;margin-bottom:14px">فُتح ${new Date(r.created_at).toLocaleDateString("ar-EG")} · عدد الرسائل: ${ar(msgs.length)} · آخر حالة: ${esc(lastState)}</div>
     <div class="kv" style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff">
       <div style="padding:10px 12px"><dt>رقم الملف</dt><dd>${esc(r.case_ref||"—")}</dd></div>
       <div style="padding:10px 12px"><dt>حالة الطلب</dt><dd>${r.status==="approved"?"تمت المراجعة":"جاري المراجعة"}</dd></div>
@@ -167,8 +167,8 @@ async function loadDocs(r){
     const rank={high:0,medium:1,clean:2};
     f=(f||[]).sort((a,b)=>(rank[a.severity]??3)-(rank[b.severity]??3));
     const bad=f.filter(x=>x.severity!=="clean").length;
-    badge.textContent=`${ar(f.length)} بندًا · ${ar(bad)} مخالفات`;
-    html+=`<div class="doc"><div class="line"><b style="color:var(--ink)">${esc(d.filename)}</b><span>${ar(f.length)} بندًا فُحصت</span></div>`;
+    badge.textContent=`البنود المفحوصة: ${ar(f.length)} · المخالفات: ${ar(bad)}`;
+    html+=`<div class="doc"><div class="line"><b style="color:var(--ink)">${esc(d.filename)}</b><span>البنود المفحوصة: ${ar(f.length)}</span></div>`;
     f.forEach(x=>{
       const cls=x.severity==="high"?"flag high":x.severity==="clean"?"flag clean":"flag medium";
       html+=`<div class="${cls}"><b>${esc(x.clause_ref||"")} · ${x.severity==="high"?"مخالفة عالية":x.severity==="clean"?"سليم":"مخالفة متوسطة"}</b><br>${esc(x.reason||"")}${x.suggestion?`<br><span class="act">اقتراح: ${esc(x.suggestion)}</span>`:""}</div>`;
