@@ -65,7 +65,8 @@
               <div><b>المستشار أيمن عامر</b><span>محامي بالنقض والدستورية والإدارية العليا</span></div>
             </div>
             <p class="muted" style="font-size:12.5px;margin:12px 0 12px">هذه قراءة مساعد، ويظل الرأي النهائي للمستشار. حوّل الملف إليه ليقرأه بنفسه.</p>
-            <a class="btn dark" style="width:100%" href="/ayman/twin/">حوّل الملف للمستشار</a>
+            <button class="btn dark" id="escalate" style="width:100%">حوّل الملف للمستشار</button>
+            <div class="muted" id="escstate" style="font-size:12px;margin-top:8px"></div>
             <div class="muted" style="font-size:11.5px;margin-top:10px">مدينة نصر · عباس العقاد — القاهرة الجديدة · التجمع الأول</div>
           </div>
         </div>
@@ -199,6 +200,22 @@ document.getElementById("send").onclick=async()=>{
     document.getElementById("newbody").value=""; openReq(STATE.sel);
   }catch(e){ alert("لم يُرسل: "+e.message); }
 };
+document.getElementById("escalate").onclick=async()=>{
+  if(!STATE.sel) return;
+  const btn=document.getElementById("escalate"), msg=document.getElementById("escstate");
+  btn.disabled=true; btn.textContent="جارٍ التحويل…";
+  try{
+    const r=await api("/rest/v1/rpc/request_escalation",{method:"POST",body:JSON.stringify({p_request:STATE.sel.id})});
+    msg.textContent="تم تحويل الملف — "+(r&&r.case_ref?r.case_ref:"")+" · المستشار هيقرأه بنفسه";
+    btn.textContent="محوّل للمستشار";
+    loadReqState();
+  }catch(e){ btn.disabled=false; btn.textContent="حوّل الملف للمستشار"; msg.textContent="لم يتم التحويل: "+e.message; }
+};
+async function loadReqState(){
+  if(!STATE.sel) return;
+  const r=await api(`/rest/v1/requests?select=escalated_at&id=eq.${STATE.sel.id}`);
+  if(r&&r[0]&&r[0].escalated_at){ document.getElementById("escstate").textContent="محوّل للمستشار بتاريخ "+new Date(r[0].escalated_at).toLocaleString("ar-EG"); }
+}
 document.getElementById("q").oninput=e=>{const q=e.target.value.trim();
   [...document.querySelectorAll("#past li")].forEach(li=>{li.style.display=(!q||li.innerText.includes(q))?"":"none";});};
 if(localStorage.getItem("twins_tok")){ TOK=localStorage.getItem("twins_tok"); start(); }
