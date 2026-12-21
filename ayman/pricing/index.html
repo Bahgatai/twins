@@ -1,50 +1,81 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>الاشتراك — المستشار أيمن عامر</title>
-<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>الاشتراك — المستشار أيمن عامر</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ayman/assets/site.css"></head><body>
-<div class="bar"><div class="wrap bar-in">
-  <a class="brand" href="/ayman/"><span class="crest">أ.ع</span><span><b>المستشار أيمن عامر</b><span>محامي بالنقض والدستورية والإدارية العليا</span></span></a>
-  <nav class="nav"><a href="/ayman/consultant/">المكتب</a><a href="/ayman/areas/">مجالات العمل</a><a href="/ayman/pricing/" aria-current="page">الاشتراك</a><a href="/ayman/twin/">المساعد</a><a href="/ayman/client/">دخول العملاء</a></nav>
-  <a class="btn" href="/ayman/twin/">اطلب استشارة</a>
-</div></div>
-
-<div class="wrap main">
-  <section class="hero" style="padding:36px 34px">
-    <div class="eyebrow">الاشتراك</div>
-    <h1 style="font-size:32px">اشتراك شهري بعدد الطلبات.</h1>
-    <p>ملف كامل في الخطتين: الطلبات، والمستندات، والسجل الزمني. والاختلاف في عدد الطلبات الشهرية، وما زاد يُحسب بالطلب قبل إرساله.</p>
-  </section>
-
-  <section class="sect">
-    <div class="grid g2">
-      <div class="price">
-        <span class="badge grey">الأساسي</span>
-        <div class="amt">١٢٠٠ <small>جنيه / شهريًا</small></div>
-        <p class="muted" style="font-size:13.5px">يتجدد · عشرة طلبات شهريًا</p>
-        <ul><li>عشرة طلبات شهريًا</li><li>ملف كامل: الطلبات والمستندات والسجل الزمني</li><li>رد المكتب بعد اعتماد المستشار</li></ul>
-        <a class="btn line" style="margin-top:18px" href="/ayman/client/">اشترك</a>
-      </div>
-      <div class="price hot">
-        <span class="badge gold">الموسّع</span>
-        <div class="amt">٣٢٠٠ <small>جنيه / شهريًا</small></div>
-        <p class="muted" style="font-size:13.5px">يتجدد · ثلاثون طلبًا ومراجعة العقود</p>
-        <ul><li>ثلاثون طلبًا شهريًا</li><li>مراجعة العقود وبيان المخاطر داخل الحد</li><li>ملف كامل، ورد المكتب بعد اعتماد المستشار</li></ul>
-        <a class="btn" style="margin-top:18px" href="/ayman/client/">اشترك</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sect">
-    <div class="sect-head"><h2>بعد الحد</h2></div>
-    <p class="muted" style="margin:-4px 0 14px">يُعلن سعر الطلب قبل الإرسال، ويظهر في ملفك مع عدد الطلبات المتبقية.</p>
-    <div class="grid g3">
-      <div class="card"><span class="badge grey">استشارة</span><div class="amt" style="font-size:26px;font-weight:700;margin-top:8px">٢٠٠ <small class="muted" style="font-size:13px">جنيه</small></div></div>
-      <div class="card"><span class="badge grey">إنذار</span><div class="amt" style="font-size:26px;font-weight:700;margin-top:8px">٥٠٠ <small class="muted" style="font-size:13px">جنيه</small></div></div>
-      <div class="card"><span class="badge grey">مراجعة عقد</span><div class="amt" style="font-size:26px;font-weight:700;margin-top:8px">٨٠٠ <small class="muted" style="font-size:13px">جنيه</small></div></div>
-    </div>
-  </section>
+<style>
+:root{--navy:#0f2744;--gold:#c9a227;--ink:#1a2233;--grey:#f4f6f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grey);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.gate{width:100%;max-width:420px;background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(15,39,68,.10);overflow:hidden}
+.gate .head{background:var(--navy);color:#fff;padding:26px 24px 24px;text-align:center}
+.gate .crest{display:flex;width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);align-items:center;justify-content:center;font-weight:700;font-size:18px;margin:0 auto 12px}
+.gate .head b{display:block;font-size:19px;font-weight:700}
+.gate .head span{display:block;margin-top:6px;font-size:13px;opacity:.75}
+.gate form{padding:24px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:#3b4658}
+input[type=password]{width:100%;padding:13px 14px;border:1px solid #d7dde6;border-radius:12px;font-size:16px;font-family:inherit;background:#fbfcfe}
+input[type=password]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:var(--gold);color:#0f2744;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.err{margin-top:10px;font-size:13px;color:#b3261e;min-height:16px}
+.note{margin:16px 24px 24px;font-size:12px;line-height:1.7;color:#6b7686;text-align:center}
+</style></head><body>
+<div class="gate">
+  <div class="head">
+    <span class="crest">أ.ع</span>
+    <b>مساحة خاصة</b>
+    <span>هذه المساحة مخصّصة للمستشار ولمن يشاركها معه فقط</span>
+  </div>
+  <form id="f" autocomplete="on">
+    <label for="p">كلمة المرور</label>
+    <input id="p" type="password" autocomplete="current-password" autofocus>
+    <button id="b" type="submit">دخول</button>
+    <div class="err" id="e"></div>
+  </form>
+  <div class="note">المحتوى مشفّر على الخادم. لا يمكن قراءته بدون كلمة المرور، ولا يظهر لمحركات البحث.</div>
 </div>
-
-<div class="foot"><div class="wrap foot-in"><div>الاشتراك شهري ويتجدد، ويمكن إلغاؤه قبل التجديد.</div><div>المستشار أيمن عامر</div></div></div>
-</body></html>
+<script>
+const B64="fZLghgyWXt9YpLbgIwMap2VJlJmpnZ20CJ+c6+KkiUtG1FbQ4CRMWN4bVDYneN4cI3NJinGtA0+uWA6i9rFsGo6syoGYp4lCw4B5h+FWxrsoEx05Mhuj6tIqqXoXx6OwljRY18OXizsL4UfCqzrxyhwACsGuscaQej8J2IKYh2QZwaO6ZbaAHtRPazTb3dcRa33EiOViG8ibIg+pZtzHBShh6U1rkX67AXIrL8rczBi2Easfsa8Kc1DFK+owNbz8jAoowv4fVNBfcgsLCl/G1oapVdNoKBrC/NXjbF3W1ihoJWaArbsRTzWbZc8JwDXKBkyOMw9GCHHXbRNWG0lK4JKKR0YKmVEbARHnH1fy8VXsR29zPvJ4HEaerwKSdfFEfQbJw/idWJ0zbfoElBTwKwaS8ZwjzvEZut6S4K3v8XDmpPRRcyY87oYfkqjNVzuksc7F3oYgkwFYYZ/m65cXIWNMkkFSk9KDCx/BbFN88yRKuO4NWOiSvIecVig7RlAQxXpzli3T1zQJpqaGCWV7hgAwllh5ov5KrA4yhSFVr4+SGo89gsXJMO1NotyJsKUSsXULNZwZ/oHu4Ev5MhJrNvsVHOAheeWjgczY2LqGlmA1i4HadKWAb+1XBjQVMe2ZF+t4Jpl5bjg5YzJ4520W/fdbBGeu5xJeQwpCkSivE+vahshsUc8CXcWh7HMsGwAe0DNX325E10dkXsrJqCkABDPfQ0jirx8PTKe66sNVKICIadt4TVhiwviG9n5wyQT1kZPpEqGcXZoQcU8UeyYUuj5sMeRCQ/HIk9rSygwDURH8x8QMQ0a2b9rzMvl/wUIj4RIWr5X//1Dm8YYaAhrh9MFJTL4Efa6NFdf2HLooMIEqNuybYf1s8gqyw43B3LD134bdbQ9BtaOWeWUKYY8PL9HabHeT/ZSpzmqT9dux4en9ifxupIRhdnrJm7jZhM/9Ao6eA1e1tT37kuc333s8DFhuURlF5Y79eILRK1aaDlrtq6JrJQTlzIxn4UD8Cow5sbL+0tQdmiWpZlgPeYmJj6X7a9jP2RYi30Lp660CFz3EJGdXCBI90q61M7Vnd8QjWQPenmINh/PKZvITStgJpriCpf/aoTBbLBtxm2As6+QwAbHV1ic+XsQuKq6y5haQrTTwScwNRaEzlVpdaCNAwvCuTj7hipbSGsaCQE6BlTMax/5E7LU89l6VtBRUelzHK+wlNbwNlTVGyUzvixLg7ieYZQl4yW0FfF+bZva42kJSsAvVcSMo1Jm+yMYGbO1pI73oN8V/WiiJAxKB2tDGvyAMSu30g1uuZi6SlzmpeRzVEO5Hp9YL79mJPX6z9ZZ48L4ajRp4MEZ+W3wU0o2PYsOYU14VRaMQYd2LeDu9A70cnnsoieeGuPv7pyRRXXj37jozMB4YdBv0jlmWWv6EyfkKCaX355eX+VZjWB/C7WH47JP8IPVxlWB7DM1kSzdidGTyYwgHOqPiqRiMl6pBVuAl/jRKFhobMRorcOUKjFbqf88lrqvYeA+kQtK8rJpb4DdHpA5G0XHlc0b1meZRNaYNXphPLtqm6uEnXJ/j/tA6zcCtd4KP5bZAFrrzKRFrCRAHUees75j5rFY5ERjY75r4k67Ct7Ik4Xowuyp4d5LokyZXA7vNQT5iLDEJgqX9aiBD+roUtC0YH8i7rdF9YBI52NbxtXaf0FfA7co1cmfPKLJmA2IHEH3xq9DdRfNnW9sq1wK7Ef5cNg0RHXY6GwDuM+GIilfT8qTpm+DT57bDgsiO/1AUr32hhPw8nPCFefS9uPkY4+D+wM4fkqnnPBN+esVC9/QESaWk8VeUZrjWx3nw2RZ7IZ2x5JWNrnKshPlJ5SJCuiYxu/lvzDizqkRiM30mTV9ud0cg+vwcQfkPSXJDilvT/wnokbWXi/ylSRpnoyvOX9dunuKWd2IkoAlf2ug51codL10Bxn8FHs/EQYOa9aDMRpaLiRJmOVZZRJSqpYWeSaMSxbuiKhhA8KBABX53SCGVO1l+6awITaPfig8gGyz1Ythe2ueXdujSRXhquIne60sG//FJVarR+KjaDqMCfL39y06pFKJQZ8MpkqZP2R0wvka6AEhth5XBLxgh8wa+RjAyGJ3gQUmwrTYhtE+0d8w35E1BUHLhg7h63XRBP0SW5fvBE7DBFZJHJ8KSATqqxQflWQByZoL6uUlmfELgXoKvlyY6u04fFRxjUX/Eh4iSRftaieciCFiC3yunvJlyGiHAmDn8pAiG9GE/1wFB/atgiKc9dgAx4wU2ZH543zv89jbkoZDqitxSHI7PSZ/8/2MVl3ekQXQMdimGFBluC0cyhv0duAeR+gqyJMvb78NXSLf4VZt6SegXh0vL7JSI89wVv+VaVt5ZJL0nW+CsBF98uFQp6qoMnr2OKVaNbeUxOSIu8yTY8b/WDkOtLxk7pTiinGIuUpn/G75tQWe7CqFbO1rpX0hYRgo2MfsXB+k1hK72ZCBIde6ck6xqQkyN4at/ump2SRPUAHtlHHp/Ao41Iy903hTmy0A51+SU8FtOgMp+HLzlULaGlT4ARUhcrMKJSdLisKVN8Xt+o+5ZSr2Jn8QOZLQZJXeeqzCP1wuLzWwpSDKiRl2AVM6d/JsiT3LnIDOMXE5m7vGu8zuvB/gq/XXHjZfbrXPFoEmfmZ5LegI9+iVhqePRsNdO9izrWMBlH5zq3VGSoLVnwfQqTdSkaTu5cgNPBZGqJaMIBDXQdlLESXb5kXCwoqoMCHYdHgbTsT2uekVe8bY4T+hXlcbKVOOVQ9DDJxazeTKyaOoiQ5i6JteDPkDDK4Kopd7QfN4qtUwMIay+APXfa3AsIhDe31eb1GyKM1z7dlt1LnYKAGODSScRe4camgAaMarAbk30xiPWjDQnzdy45UT5bxcbxvJ7+anIqmYk7FoNd0s5kjAqF9NsdKANTN2h8+1vRf0p7Q08fXp1mE0Lc/RlyamdkpA88fyF4Ty/gt4lJY1zYIaFp5L3kIrcCFr/osuvfIh9Xx/74M9OHSdtq8qAuYg9vPsgC45uepFXtxIG1oOIt9FhGN23exYUucgANxeM63hDaLfxQ9hu1BnLFQCpeRF+Qa+sCRqjK7OziEHNpLHdYLAj2HFfHtMwXWd9YDyqBNDBZ9JQY4SPoBSDnB1ztdqgj7KlvbV27b+p7XQkz4l0xBbnwyojN9AEf6zsRfZ6ABA2rYL+/lWoDHBIoQkmU7KQ3NlG5S0GaWC2jkdDzHz0Y23YFF0nqVDPYsEdFHOrFOw8cIn+mDNotZp4/SBOlyrrBqP/84cTTQsSYCpOl/Sa7EEadNgBXdn6b+x9hbPQ6BQTmAA7iKI+uL7BdoVsbr67D9e46vJP8FFiyxrJFm8Vq+UkA4aZ+vZM61kpT89X/Xyx6fXiTOfSjWaaiRbvFcpQX3o6QpjcK/L+1AxKNJ14L4BOHwFQEpAmtbCtKZBvIwQx8dKLcbftIk6a384ze2WofqUxaJbLUS8cTj7mZWGRYeDcQvqYhxOH98OrWDDz3r187hbaNlKMym1qPNVDjDwpH7G5XfXxoLUdKaPJBq4cMasHKwGN9Iqq3nimyjqTwy8h/uU4EY3ATWZOFgsplHXb3Sb+XjNHahl8nD1HjIcKQ5NAR5f/KPNoGUfZ2Z62Pmt61e6jm/RyuKRAKtl5VmRAh+NWdgeP89suvj89bMmDEfjI+ro9pZFtcY+Iuyf6XdSa7M9vY0P9OMwwmcJr5JhIrNaDzgst3WteffTswDzBfDeLlqZQdyog6LUI0FD55F6v3B5iLYUFozcK73838/2yZpQiBgECsDwLf30GKrSUl4CzNOXIqvTxoAR2Z/EgfqMq+r9fhE8LVSTkixFQKpvfwh5WlFr5vA8C+lb20WaMVrRu3xEu6+N/nGcUAe5LmvWmAL2pGT3Y7v/6f3GJ2Uu49D0eqSKcRGRAG9DLTTeEmykm3JSoLck521pAPGED1HtIO3UBpLJoKwr353khtk53iE4S1t0QtdpmYiMbgQWQ/oah2agB0CF81SUiZ3ntoFVKywojNRBU+UXR4/to5Q+hsYW3xSJNan50adndwTTcqVlGFffOSsYTPDPOJ596OHejF1oksBw0md+z4lA6FfLZgWx5p+algrWLPSPNR8wUr8ypAraUljJPX0mbB6JMq23aeYLLyx6FG/4xp5lBIiCM0x0Pfg6CHhm5YGcgk9t+ruKCdojlJCGfPD25BDJCyTXFaLysuZPQPiHiHWNMh842xGJgNJLCD+KzL9MBjiAI+e0rQBrR16mBcnwn1oVD2HRzknDZ6AEaNqkTBlFxKSsxgyh5F3h8VyXrHgUtjmCeMEPezfdnAt2Qf2Hx57uKbL42sUsVhJ24nCbwv442NhAmhLOy3S0+tt3NSLrn8hJ/ewNi5DfBa80xq55TMs3KmRIYE2sb+njoTli4RFDW/PRu5tXYXd37g7mRAQeH9uomSv2vTgEw2S3eWAMGvPJFVXzjSDN2HTMxI28mOfCBNt7z9kYxQdK12QZwV5JXRt+MXgQHgts7IREzmUoUW5yzZ518tORki4RgqqlaOW1bKR99fDyVSfB2P+0OdRzB80PZ0xtBfCcVkH51lq/nguQQNe619q/YHocuS7XwwE7B+wJoQByd+vxifcC4YPR2NVNHlOgrVfNJsqVj7u2EILk252ajYHr5ud4up34h8opqhoVZxz2MTLl3u6MNli82XBWRtIOggFIWLFclSL7RfuRti0MfqhqxV9EA1PU5TteYX1BmPZ49G2zI2qQe4RKL1dNp3I+sLbdKPk2R/z0R1Qr8N2CachpRXSi+OWDEwWqnZuD+Z7b7yKaZ9Ex7YIl+Z5UlyVYoKCTmnlSQVEiV2ucqEeNmVMG1T2eMMGZMuGbHgM0mBlsVkY1aCbLzNQ0AZmNnpPn1j55iJJYChb8pdYJbx99J1EXjaU8kCxccewttUlhZVQlHBYkGKOp1Gh4nqGFDaAmM3mM53S56JGVaeIeN1Z1iuxOKnfH/AdXJsWRpXn7fsWK6Zi5yvnHskI2GE1NTqkCMa3KVIdY2oH/8xKKcZcZw2/UWFbalb9WNzE4SOpceU8anKKo0m0Qbz7V2ir0wiyyyQfQ7tCKfLqF+tSXcO1kAaHnmaPjVRNYiChMfuE6dWwppvjLg7PTtRUz6FBG8NV6lEGd8yAq+vktiGVCDYdgHtv9Hj6MYj1xca8f0Cib1us37zytb1VdtBfnINaUusNlZ9Bk=", SALT="0S4eSPEjC7al9edQXatNXg==", IV="LXIfiSShPkS9sMd2", TAG="yGVLIaFt8v76PpPNylyZPA==";
+const KEYC="ayman_gate_key_v1";
+function b64d(s){const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
+async function derive(pw){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(SALT),iterations:250000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},true,["decrypt"]);
+}
+async function reveal(html){document.open();document.write(html);document.close();}
+async function tryKey(key){
+  try{
+    const ct=new Uint8Array(b64d(B64));
+    const data=concat(b64d(B64),b64d(TAG));
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(IV),tagLength:128},key,data);
+    return new TextDecoder().decode(pt);
+  }catch(err){return null}
+}
+function concat(a,b){const c=new Uint8Array(a.length+b.length);c.set(a,0);c.set(b,a.length);return c}
+(async()=>{
+  const stored=localStorage.getItem(KEYC);
+  if(stored){
+    try{
+      const raw=b64d(stored);
+      const key=await crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,["decrypt"]);
+      const html=await tryKey(key);
+      if(html){await reveal(html);return}
+      localStorage.removeItem(KEYC);
+    }catch(e){localStorage.removeItem(KEYC)}
+  }
+  const f=document.getElementById("f"),p=document.getElementById("p"),e=document.getElementById("e"),b=document.getElementById("b");
+  f.addEventListener("submit",async ev=>{
+    ev.preventDefault();e.textContent="";b.disabled=true;b.textContent="جارٍ الفتح…";
+    try{
+      const key=await derive(p.value);
+      const html=await tryKey(key);
+      if(!html){e.textContent="كلمة المرور غير صحيحة.";b.disabled=false;b.textContent="دخول";p.select();return}
+      const raw=new Uint8Array(await crypto.subtle.exportKey("raw",key));
+      localStorage.setItem(KEYC,btoa(String.fromCharCode(...raw)));
+      await reveal(html);
+    }catch(err){e.textContent="تعذّر الفتح. أعد المحاولة.";b.disabled=false;b.textContent="دخول"}
+  });
+})();
+</script></body></html>
