@@ -1,0 +1,222 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>المحادثة — المستشار أيمن عامر</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ayman/assets/site.css"><link rel="stylesheet" href="/ayman/assets/workspace.css">
+</head><body>
+<div class="bar"><div class="wrap bar-in">
+  <a class="brand" href="/ayman/"><span class="crest">أ.ع</span><span><b>المستشار أيمن عامر</b><span>المحادثة</span></span></a>
+  <nav class="nav"><a href="/ayman/">الرئيسية</a><a href="/ayman/client/">ملفي</a><a href="/ayman/pricing/">الاشتراك</a><a href="/ayman/twin/">المساعد</a></nav>
+  <a class="btn ghost" href="#" id="logout" hidden>خروج</a>
+</div></div>
+
+<div id="login" class="wrap main" style="max-width:440px">
+  <div class="card" style="padding:26px">
+    <h2 style="margin:0 0 6px;font-size:21px;font-weight:700">دخول العملاء</h2>
+    <p class="muted" style="font-size:13.5px;margin:0 0 18px">بريدك وكلمة السر التي أنشأتها. ملفك خاص بك وحدك.</p>
+    <form id="loginform" style="display:grid;gap:11px">
+      <input id="email" type="email" required placeholder="البريد الإلكتروني" autocomplete="username" style="font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#f7f9fc">
+      <input id="pass" type="password" required placeholder="كلمة السر" autocomplete="current-password" style="font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#f7f9fc">
+      <button type="submit" class="btn" style="margin-top:4px">دخول</button>
+      <div id="err" class="muted" style="color:var(--red);min-height:20px;font-size:12.5px"></div>
+    </form>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <div class="wrap">
+    <div class="totop">
+      <div><span class="ref" id="caseref">ملف —</span> <span class="allow" id="allowance" style="margin-inline-start:10px"></span></div>
+      <div class="links"><a href="#" id="export">تصدير ملخص الملف PDF</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="ws">
+      <aside class="panel">
+        <div class="panel-head"><h2>طلباتك السابقة</h2><span class="badge grey" id="reqcount">—</span></div>
+        <div class="panel-body">
+          <div class="search"><input id="q" placeholder="ابحث في الملف…"></div>
+          <ul class="hist" id="past"></ul>
+        </div>
+      </aside>
+
+      <main class="panel">
+        <div class="panel-head"><h2 id="convtitle">المحادثة</h2><span class="badge gold">مساعد + مستشار</span></div>
+        <div class="conv" id="conv"></div>
+        <div class="composer" id="composer" hidden>
+          <textarea id="newbody" rows="2" placeholder="اكتب سؤالك للمساعد…"></textarea>
+          <div class="row">
+            <span id="countline">هذا الطلب يُحسب من رصيدك</span>
+            <button id="send" class="btn" style="padding:9px 18px">إرسال</button>
+          </div>
+        </div>
+      </main>
+
+      <aside style="display:grid;gap:18px">
+        <div class="panel">
+          <div class="panel-head"><h2>فحص المستندات</h2><span class="badge grey" id="doccount">—</span></div>
+          <div class="panel-body" id="docs"><p class="muted" style="font-size:13px">لا مستندات في هذا الطلب.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>المستشار</h2><span class="badge">موثّق</span></div>
+          <div class="panel-body">
+            <div class="consult">
+              <div class="avatar">أ.ع</div>
+              <div><b>المستشار أيمن عامر</b><span>محامي بالنقض والدستورية والإدارية العليا</span></div>
+            </div>
+            <p class="muted" style="font-size:12.5px;margin:12px 0 12px">هذه قراءة مساعد، ويظل الرأي النهائي للمستشار. حوّل الملف إليه ليقرأه بنفسه.</p>
+            <button class="btn dark" id="escalate" style="width:100%">حوّل الملف للمستشار</button>
+            <div class="muted" id="escstate" style="font-size:12px;margin-top:8px"></div>
+            <div class="muted" style="font-size:11.5px;margin-top:10px">مدينة نصر · عباس العقاد — القاهرة الجديدة · التجمع الأول</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script>
+const SB="https://vdfjwqpupnvplnszenfn.supabase.co";
+const KEY="sb_publishable_XJAjrirx-qzebMEdhkV51w_eX3LBlwG";
+const AYMAN="fc72a7c6-65a3-422c-ad46-198d1b45bb17";
+let TOK=null, STATE={reqs:[],sel:null};
+const api=async(path,opt={})=>{
+  const h={"apikey":KEY,"Content-Type":"application/json","Accept-Profile":"twins","Content-Profile":"twins"};
+  if(TOK) h["Authorization"]="Bearer "+TOK;
+  const r=await fetch(SB+path,{...opt,headers:{...h,...(opt.headers||{})}});
+  const t=await r.text(); let b=null; try{b=t?JSON.parse(t):null}catch(e){b=t}
+  if(!r.ok) throw new Error((b&&(b.message||b.error_description))||t||r.status);
+  return b;
+};
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ar=n=>Number(n||0).toLocaleString("ar-EG");
+const tm=d=>new Date(d).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+document.getElementById("loginform").onsubmit=async e=>{
+  e.preventDefault(); document.getElementById("err").textContent="";
+  try{
+    const b=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:document.getElementById("email").value,password:document.getElementById("pass").value})});
+    TOK=b.access_token; localStorage.setItem("twins_tok",TOK); start();
+  }catch(ex){ document.getElementById("err").textContent="الدخول لم ينجح. راجع البريد وكلمة السر."; }
+};
+document.getElementById("logout").onclick=e=>{e.preventDefault();localStorage.removeItem("twins_tok");location.reload();};
+async function start(){
+  document.getElementById("login").hidden=true; document.getElementById("app").hidden=false;
+  document.getElementById("logout").hidden=false;
+  try{ await api("/rest/v1/rpc/claim_requests",{method:"POST",body:"{}"}); }catch(e){}
+  await loadAllowance(); await loadReqs();
+}
+async function loadAllowance(){
+  try{
+    const s=await api("/rest/v1/rpc/allowance_state",{method:"POST",body:JSON.stringify({p_office:AYMAN})});
+    const el=document.getElementById("allowance"), cl=document.getElementById("countline");
+    if(!s||s.plan==null){ el.textContent=""; cl.textContent="يُحسب الطلب من رصيد الاشتراك"; return; }
+    el.innerHTML=`<span class="badge ${s.at_limit?"amber":""}">متبقي ${ar(s.left)} من ${ar(s.allowance)} طلبًا هذا الشهر</span>`;
+    const ov=s.overage||{};
+    cl.textContent = s.at_limit ? `وصلت للحد · الطلب القادم استشارة ${ar(ov.consultation)} جنيه قبل الإرسال`
+                                : `هذا الطلب يُحسب من رصيدك · متبقي ${ar(s.left)}`;
+  }catch(e){ document.getElementById("allowance").textContent=""; }
+}
+async function loadReqs(){
+  const rows=await api(`/rest/v1/requests?select=id,case_ref,status,answers,created_at,escalated_at&office_id=eq.${AYMAN}&order=created_at.desc`);
+  STATE.reqs=rows||[];
+  document.getElementById("reqcount").textContent=ar(STATE.reqs.length);
+  const ul=document.getElementById("past"); ul.innerHTML="";
+  if(!STATE.reqs.length){ ul.innerHTML='<li style="cursor:default"><b>لا طلبات بعد</b><div class="m">أرسل طلبك من صفحة المساعد</div></li>'; return; }
+  STATE.reqs.forEach(r=>{
+    const li=document.createElement("li");
+    const t=(r.answers&&(r.answers.subject||r.answers.q1))||"طلب";
+    li.innerHTML=`<b>${esc(t)}</b><div class="m"><span>${new Date(r.created_at).toLocaleDateString("ar-EG")}</span>
+      <span class="badge ${r.status==="approved"?"":"amber"}" style="padding:2px 8px">${r.status==="approved"?"تمت المراجعة":"جاري مراجعة المستشار"}</span>
+      <span style="color:var(--muted)">${esc(r.case_ref||"")}</span></div>`;
+    li.onclick=()=>{ [...ul.children].forEach(c=>c.classList.remove("on")); li.classList.add("on"); openReq(r); };
+    ul.appendChild(li);
+  });
+  openReq(STATE.reqs[0]);
+  ul.children[0]?.classList.add("on");
+}
+async function openReq(r){
+  STATE.sel=r;
+  document.getElementById("caseref").textContent="ملف رقم "+(r.case_ref||"—");
+  document.getElementById("composer").hidden=false;
+  const conv=document.getElementById("conv"); conv.innerHTML='<p class="muted" style="font-size:13px">جارٍ تحميل الملف…</p>';
+  const msgs=await api(`/rest/v1/messages?select=id,direction,body,disclaimer,created_at,author_kind&request_id=eq.${r.id}&order=created_at.asc`);
+  let html="";
+  if(!msgs.length) html+='<p class="muted" style="font-size:13px">لا رسائل في هذا الطلب بعد.</p>';
+  for(const m of msgs){
+    let st=null; try{ st=await api("/rest/v1/rpc/message_state",{method:"POST",body:JSON.stringify({p_message:m.id})}); }catch(e){}
+    const label = st ? st.label : "جاري مراجعة المستشار";
+    const basis = (st&&st.basis&&st.basis.length)
+      ? `<div class="basis"><b>الأساس القانوني:</b> ${st.basis.map(c=>`${esc(c.source)}${c.article?"، المادة "+esc(c.article):""}${c.quote?` — «${esc(c.quote)}»`:""}`).join(" · ")}</div>` : "";
+    const disc = m.disclaimer?`<div class="disc">${esc(m.disclaimer)}</div>`:"";
+    const avatar = m.direction==="out" ? '<div class="avatar" style="width:34px;height:34px;font-size:12px">أ.ع</div>' : '<div class="avatar" style="width:34px;height:34px;font-size:12px;background:#e6eaf0;color:#41506a">أنت</div>';
+    html+=`<div class="msg ${m.direction}">${avatar}<div style="min-width:0">
+      <div class="who">${m.direction==="out"?"المساعد القانوني":"أنت"} · ${tm(m.created_at)}</div>
+      <div class="bub">${esc(m.body)}${basis}${disc}
+      ${m.direction==="out"?`<div class="state ${label==="تمت المراجعة"?"ok":"wait"}">${label}</div>`:""}</div></div></div>`;
+  }
+  if(msgs.length && msgs[msgs.length-1].direction==="out"){
+    html+=`<div class="chips"><button class="chip">وإزاي أثبت الإنذار؟</button><button class="chip">هل مدة التقادم اتحركت؟</button><button class="chip">عايز أعرف مصاريف القضية</button></div>`;
+  }
+  conv.innerHTML=html; loadDocs(r);
+}
+async function loadDocs(r){
+  const box=document.getElementById("docs"), badge=document.getElementById("doccount");
+  const docs=await api(`/rest/v1/documents?select=id,filename&request_id=eq.${r.id}`);
+  if(!docs||!docs.length){ box.innerHTML='<p class="muted" style="font-size:13px">لا مستندات في هذا الطلب.</p>'; badge.textContent="—"; return; }
+  let html="";
+  for(const d of docs){
+    let f=await api(`/rest/v1/clause_findings?select=clause_ref,severity,reason,suggestion&document_id=eq.${d.id}`);
+    const rank={high:0,medium:1,clean:2};
+    f=(f||[]).sort((a,b)=>(rank[a.severity]??3)-(rank[b.severity]??3));
+    const bad=f.filter(x=>x.severity!=="clean").length;
+    badge.textContent=`${ar(f.length)} بندًا · ${ar(bad)} مخالفات`;
+    html+=`<div class="doc"><div class="line"><b style="color:var(--ink)">${esc(d.filename)}</b><span>${ar(f.length)} بندًا فُحصت</span></div>`;
+    f.forEach(x=>{
+      const cls=x.severity==="high"?"flag high":x.severity==="clean"?"flag clean":"flag medium";
+      html+=`<div class="${cls}"><b>${esc(x.clause_ref||"")} · ${x.severity==="high"?"مخالفة عالية":x.severity==="clean"?"سليم":"مخالفة متوسطة"}</b><br>${esc(x.reason||"")}${x.suggestion?`<br><span class="act">اقتراح: ${esc(x.suggestion)}</span>`:""}</div>`;
+    });
+    html+=`</div>`;
+  }
+  box.innerHTML=html;
+}
+document.getElementById("export").onclick=async e=>{
+  e.preventDefault(); if(!STATE.sel) return;
+  const s=await api("/rest/v1/rpc/file_summary",{method:"POST",body:JSON.stringify({p_request:STATE.sel.id})});
+  const rows=(s.messages||[]).map(m=>`<div style="margin:0 0 18px">
+    <div style="font-size:12px;color:#657183">${m.direction==="out"?"المكتب":"العميل"} · ${new Date(m.at).toLocaleString("ar-EG")}${m.direction==="out"?" · "+(m.approved?"تمت المراجعة":"جاري مراجعة المستشار"):""}</div>
+    <div style="font-size:14px;line-height:1.9">${esc(m.body)}</div>
+    ${(m.basis&&m.basis.length)?`<div style="font-size:12px;color:#657183">الأساس: ${m.basis.map(c=>esc(c.source)+(c.article?"، المادة "+esc(c.article):"")).join(" · ")}</div>`:""}</div>`).join("");
+  const w=window.open("","_blank");
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملف ${esc(s.case_ref||"")}</title>
+  <style>body{font-family:"IBM Plex Sans Arabic",system-ui;padding:40px;max-width:760px;margin:auto;color:#16202e}h1{font-size:22px;margin:0 0 4px}small{color:#657183}</style></head><body>
+  <h1>ملف رقم ${esc(s.case_ref||"—")}</h1><small>${esc(s.office||"")} · ${esc(s.client||"")} · ${new Date(s.opened).toLocaleDateString("ar-EG")}</small>
+  <hr style="border:0;border-top:1px solid #e3e8ef;margin:20px 0">${rows}
+  <hr style="border:0;border-top:1px solid #e3e8ef;margin:20px 0"><small>هذا الملخص يعرض ما روجع واعتُمد وما هو قيد المراجعة. الرأي النهائي للمستشار.</small></body></html>`);
+  w.document.close(); w.print();
+};
+document.getElementById("send").onclick=async()=>{
+  const body=document.getElementById("newbody").value.trim(); if(!body||!STATE.sel) return;
+  try{ await api("/rest/v1/messages",{method:"POST",body:JSON.stringify({office_id:AYMAN,request_id:STATE.sel.id,direction:"in",author_kind:"client",body})});
+    document.getElementById("newbody").value=""; openReq(STATE.sel);
+  }catch(e){ alert("لم يُرسل: "+e.message); }
+};
+document.getElementById("escalate").onclick=async()=>{
+  if(!STATE.sel) return;
+  const btn=document.getElementById("escalate"), msg=document.getElementById("escstate");
+  btn.disabled=true; btn.textContent="جارٍ التحويل…";
+  try{
+    const r=await api("/rest/v1/rpc/request_escalation",{method:"POST",body:JSON.stringify({p_request:STATE.sel.id})});
+    msg.textContent="تم تحويل الملف — "+(r&&r.case_ref?r.case_ref:"")+" · المستشار هيقرأه بنفسه";
+    btn.textContent="محوّل للمستشار";
+    loadReqState();
+  }catch(e){ btn.disabled=false; btn.textContent="حوّل الملف للمستشار"; msg.textContent="لم يتم التحويل: "+e.message; }
+};
+async function loadReqState(){
+  if(!STATE.sel) return;
+  const r=await api(`/rest/v1/requests?select=escalated_at&id=eq.${STATE.sel.id}`);
+  if(r&&r[0]&&r[0].escalated_at){ document.getElementById("escstate").textContent="محوّل للمستشار بتاريخ "+new Date(r[0].escalated_at).toLocaleString("ar-EG"); }
+}
+document.getElementById("q").oninput=e=>{const q=e.target.value.trim();
+  [...document.querySelectorAll("#past li")].forEach(li=>{li.style.display=(!q||li.innerText.includes(q))?"":"none";});};
+if(localStorage.getItem("twins_tok")){ TOK=localStorage.getItem("twins_tok"); start(); }
+</script></body></html>
