@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>مكتب المستشار أيمن عامر · مراجعة الطلبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#f4efec;--page:#fff;--ink:#251f21;--ink2:#585254;--ink4:#c0bebf;--hair:#eae9ea;--teal:#73a89a;--teal-ink:#3f6f64;--red:#ed313e;--amber:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;font-size:15px;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:16px 12px 60px}
+.card{background:var(--page);border-radius:20px;padding:20px;box-shadow:0 2px 20px rgba(37,31,33,.07)}
+h1{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:22px;margin:0 0 4px}
+h2{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;margin:0 0 10px}
+.muted{color:var(--ink2);font-size:13px}
+label{display:block;font-size:13px;color:var(--ink2);margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--hair);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:140px;line-height:1.9}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--hair);background:#fff;padding:9px 16px;min-height:40px}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.go{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.danger{color:var(--red);border-color:#f3c9cc}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--hair);margin:16px 0}
+.tabs button{border:0;border-radius:0;background:none;color:var(--ink2);padding:10px 12px;min-height:44px}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
+.item{border:1px solid var(--hair);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.item:hover{border-color:var(--ink4)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.badge{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--sand);color:var(--ink2);white-space:nowrap}
+.badge.approved{background:#e8f2ef;color:var(--teal-ink)}
+.badge.rejected{background:#fdecee;color:var(--red)}
+.badge.draft{background:#fdf3e2;color:var(--amber)}
+dl.facts{display:grid;grid-template-columns:130px 1fr;gap:8px 12px;margin:12px 0}
+dl.facts dt{color:var(--ink2);font-size:13px}
+dl.facts dd{margin:0;font-weight:500}
+.note{background:var(--sand);border-radius:10px;padding:12px;font-size:13px;color:var(--ink2);margin:12px 0}
+.err{color:var(--red);font-size:13px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{color:var(--ink2);font-weight:500}
+.hide{display:none!important}
+.diff{font-size:12px;color:var(--ink2);white-space:pre-wrap}
+footer{text-align:center;color:var(--ink2);font-size:12px;padding:18px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="login" class="card">
+    <h1>دخول المكتب</h1>
+    <p class="muted">المستشار أيمن عامر · مراجعة طلبات العملاء</p>
+    <form id="loginForm">
+      <label for="email">الإيميل</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">الباسورد</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <div class="row" style="margin-top:16px"><button class="primary" type="submit">دخول</button></div>
+    </form>
+    <p class="err hide" id="loginErr"></p>
+    <p class="muted" style="margin-top:16px">الصفحة دي للمكتب بس. العميل بيدخل من <a href="../client/">صفحة العميل</a>.</p>
+  </section>
+
+  <section id="app" class="card hide">
+    <div class="bar">
+      <div>
+        <h1 id="officeName">المكتب</h1>
+        <p class="muted" id="whoami"></p>
+      </div>
+      <div class="row"><button id="signOut">خروج</button></div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabReq" aria-selected="true">الطلبات</button>
+      <button role="tab" id="tabLog" aria-selected="false">سجل التدقيق</button>
+    </div>
+
+    <div id="viewReq">
+      <div class="bar"><h2>الطلبات</h2><button id="reload">تحديث</button></div>
+      <div id="reqList"></div>
+    </div>
+
+    <div id="viewLog" class="hide">
+      <div class="bar"><h2>سجل التدقيق</h2><span class="muted">append-only — مفيش تعديل ولا حذف</span></div>
+      <div style="overflow-x:auto"><table id="logTable">
+        <thead><tr><th>الوقت</th><th>مين</th><th>العملية</th><th>الطلب</th><th>التغيير</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="detail" class="card hide">
+    <div class="bar"><h2 id="dTitle">الطلب</h2><button id="back">رجوع</button></div>
+    <dl class="facts" id="dFacts"></dl>
+
+    <div class="note" id="dHonesty"></div>
+
+    <label for="draft">الرد (مسودة قابلة للتعديل)</label>
+    <textarea id="draft"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button id="saveDraft">حفظ المسودة</button>
+      <button id="approve" class="go">اعتماد وإرسال للعميل</button>
+      <button id="reject" class="danger">رفض</button>
+    </div>
+    <p class="err hide" id="dErr"></p>
+
+    <div id="dApproved" class="hide" style="margin-top:18px">
+      <h2>الرد المعتمد</h2>
+      <div class="note" id="dApprovedText"></div>
+      <p class="muted" id="dApprovedMeta"></p>
+    </div>
+
+    <div id="dAudit" style="margin-top:18px">
+      <h2>سجل الطلب</h2>
+      <div style="overflow-x:auto"><table id="dAuditTable"><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <footer>twins.مهم.vip · مسودة عرض</footer>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://vdfjwqpupnvplnszenfn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_XJAjrirx-qzebMEdhkV51w_eX3LBlwG';
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { db: { schema: 'twins' } });
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (iso) => iso ? new Date(iso).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
+const STATUS = { new: 'جديد', draft: 'مسودة', approved: 'معتمد', rejected: 'مرفوض' };
+
+let officeId = null, current = null, userEmail = '';
+
+function show(which) {
+  for (const id of ['login','app','detail']) $(id).classList.add('hide');
+  $(which).classList.remove('hide');
+}
+
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { show('login'); return; }
+  await enter(session.user);
+}
+
+async function enter(user) {
+  userEmail = user.email || '';
+  const { data: members, error } = await sb.from('members').select('office_id, role').eq('user_id', user.id);
+  if (error) { $('loginErr').textContent = error.message; $('loginErr').classList.remove('hide'); return; }
+  const lawyer = (members || []).find(m => m.role === 'lawyer');
+  if (!lawyer) {
+    await sb.auth.signOut();
+    $('loginErr').textContent = 'الحساب ده مش حساب مكتب. لو إنت عميل، ادخل من صفحة العميل.';
+    $('loginErr').classList.remove('hide');
+    show('login');
+    return;
+  }
+  officeId = lawyer.office_id;
+  const { data: office } = await sb.from('offices').select('name').eq('id', officeId).single();
+  $('officeName').textContent = office ? office.name : 'المكتب';
+  $('whoami').textContent = userEmail;
+  show('app');
+  await loadRequests();
+}
+
+async function loadRequests() {
+  const { data, error } = await sb.from('requests')
+    .select('id, created_at, status, answers, contact_name, contact_phone, contact_email, draft_reply, final_reply, reviewed_at')
+    .order('created_at', { ascending: false });
+  if (error) { $('reqList').innerHTML = '<p class="err">' + esc(error.message) + '</p>'; return; }
+  if (!data || !data.length) { $('reqList').innerHTML = '<p class="muted">مفيش طلبات لسه.</p>'; return; }
+  $('reqList').innerHTML = data.map(r => {
+    const kind = (r.answers && (r.answers['نوع الطلب'] || r.answers.kind)) || 'طلب';
+    const who = r.contact_name || r.contact_email || r.contact_phone || 'عميل';
+    return '<div class="item" data-id="' + r.id + '"><div class="top"><div><strong>' + esc(kind) + '</strong>' +
+      '<div class="muted">' + esc(who) + ' · ' + fmt(r.created_at) + '</div></div>' +
+      '<span class="badge ' + r.status + '">' + (r.status === 'approved' ? 'تمت المراجعة' : r.status === 'new' || r.status === 'draft' ? 'جاري المراجعة' : (STATUS[r.status] || r.status)) + '</span></div></div>';
+  }).join('');
+  document.querySelectorAll('#reqList .item').forEach(el => el.addEventListener('click', () => openRequest(el.dataset.id)));
+}
+
+async function openRequest(id) {
+  const { data, error } = await sb.from('requests').select('*').eq('id', id).single();
+  if (error) { alert(error.message); return; }
+  current = data;
+  $('dTitle').textContent = 'طلب ' + fmt(data.created_at);
+  const answers = data.answers || {};
+  $('dFacts').innerHTML = Object.keys(answers).map(k => '<dt>' + esc(k) + '</dt><dd>' + esc(answers[k]) + '</dd>').join('') +
+    '<dt>العميل</dt><dd>' + esc(data.contact_name || '—') + '</dd>' +
+    '<dt>تليفون</dt><dd>' + esc(data.contact_phone || '—') + '</dd>' +
+    '<dt>إيميل</dt><dd>' + esc(data.contact_email || '—') + '</dd>' +
+    '<dt>الحالة</dt><dd>' + (STATUS[data.status] || data.status) + '</dd>';
+  $('draft').value = data.final_reply || data.draft_reply || '';
+  $('draft').dataset.draft = data.draft_reply || '';
+  $('dHonesty').textContent = data.draft_source === 'model'
+    ? 'دي مسودة من المساعد الذكي. مش رد نهائي، ومش بيخرج للعميل غير بعد اعتمادك.'
+    : 'مسودة مبنية على إجابات العميل وقوالب المكتب. المساعد الذكي ما كتبهاش. عدّلها أو اكتب ردك، وبعدين اعتمدها.';
+  $('dApproved').classList.toggle('hide', data.status !== 'approved');
+  if (data.status === 'approved') {
+    $('dApprovedText').textContent = data.final_reply || '';
+    $('dApprovedMeta').textContent = 'تمت المراجعة · ' + fmt(data.reviewed_at);
+  }
+  $('approve').disabled = false; $('reject').disabled = false; $('saveDraft').disabled = false;
+  $('dErr').classList.add('hide');
+  show('detail');
+  await loadAudit(id);
+}
+
+async function loadAudit(requestId) {
+  let q = sb.from('events').select('id, created_at, actor_email, action, changes, request_id').order('created_at', { ascending: false }).limit(100);
+  if (requestId) q = q.eq('request_id', requestId);
+  const { data } = await q;
+  const rows = (data || []).map(e => {
+    const c = e.changes || {};
+    const diff = (c.before !== undefined || c.after !== undefined)
+      ? 'قبل: ' + (c.before ? c.before.slice(0, 120) : '—') + '\nبعد: ' + (c.after ? c.after.slice(0, 120) : '—')
+      : '';
+    return '<tr><td>' + fmt(e.created_at) + '</td><td>' + esc(e.actor_email || '—') + '</td><td>' + esc(e.action) +
+      '</td><td class="muted">' + esc((e.request_id || '').slice(0, 8)) + '</td><td class="diff">' + esc(diff) + '</td></tr>';
+  }).join('');
+  if (requestId) {
+    $('dAuditTable').innerHTML = rows || '<tr><td class="muted">مفيش حركات على الطلب ده لسه.</td></tr>';
+  } else {
+    $('logTable').querySelector('tbody').innerHTML = rows || '<tr><td class="muted" colspan="5">مفيش حركات لسه.</td></tr>';
+  }
+}
+
+async function logEvent(action, request, changes, messageId) {
+  const { data: { user } } = await sb.auth.getUser();
+  await sb.from('events').insert({
+    office_id: officeId,
+    request_id: request.id,
+    message_id: messageId || null,
+    actor: user.id,
+    actor_email: user.email,
+    action,
+    changes
+  });
+}
+
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('loginErr').classList.add('hide');
+  const { data, error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+  if (error) { $('loginErr').textContent = error.message; $('loginErr').classList.remove('hide'); return; }
+  await enter(data.user);
+});
+
+$('signOut').addEventListener('click', async () => { await sb.auth.signOut(); show('login'); });
+$('reload').addEventListener('click', loadRequests);
+$('back').addEventListener('click', async () => { show('app'); await loadRequests(); });
+$('tabReq').addEventListener('click', () => { $('tabReq').setAttribute('aria-selected','true'); $('tabLog').setAttribute('aria-selected','false'); $('viewReq').classList.remove('hide'); $('viewLog').classList.add('hide'); });
+$('tabLog').addEventListener('click', async () => { $('tabLog').setAttribute('aria-selected','true'); $('tabReq').setAttribute('aria-selected','false'); $('viewLog').classList.remove('hide'); $('viewReq').classList.add('hide'); await loadAudit(null); });
+
+$('saveDraft').addEventListener('click', async () => {
+  if (!current) return;
+  const text = $('draft').value;
+  const { error } = await sb.from('requests').update({ draft_reply: text, draft_source: 'lawyer', status: current.status === 'new' ? 'draft' : current.status }).eq('id', current.id);
+  if (error) { $('dErr').textContent = error.message; $('dErr').classList.remove('hide'); return; }
+  await logEvent('draft_saved', current, { before: $('draft').dataset.draft || '', after: text });
+  $('draft').dataset.draft = text;
+  await openRequest(current.id);
+});
+
+$('approve').addEventListener('click', async () => {
+  if (!current) return;
+  const text = $('draft').value.trim();
+  if (!text) { $('dErr').textContent = 'مينفعش تعتمد رد فاضي.'; $('dErr').classList.remove('hide'); return; }
+  $('approve').disabled = true;
+  const { data: { user } } = await sb.auth.getUser();
+  const before = current.final_reply || current.draft_reply || '';
+  const now = new Date().toISOString();
+  // the client-visible message is the thing that gets approved; the event points at it
+  const { data: msg, error: msgErr } = await sb.from('messages').insert({
+    office_id: officeId, request_id: current.id, direction: 'out', body: text
+  }).select('id').single();
+  if (msgErr) { $('dErr').textContent = msgErr.message; $('dErr').classList.remove('hide'); $('approve').disabled = false; return; }
+  const { error } = await sb.from('requests').update({
+    final_reply: text, status: 'approved', reviewed_by: user.id, reviewed_at: now
+  }).eq('id', current.id);
+  if (error) { $('dErr').textContent = error.message; $('dErr').classList.remove('hide'); $('approve').disabled = false; return; }
+  await logEvent('approved', current, { before, after: text, approved_for_client: true }, msg.id);
+  await openRequest(current.id);
+});
+
+$('reject').addEventListener('click', async () => {
+  if (!current) return;
+  const { error } = await sb.from('requests').update({ status: 'rejected', reviewed_by: null, reviewed_at: new Date().toISOString() }).eq('id', current.id);
+  if (error) { $('dErr').textContent = error.message; $('dErr').classList.remove('hide'); return; }
+  await logEvent('rejected', current, { before: current.status, after: 'rejected' });
+  await openRequest(current.id);
+});
+
+boot();
+</script>
+</body>
+</html>
