@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>من يتحمل المسؤولية في التوأم الرقمي؟</title>
+<meta name="description" content="ورقة عمل ترد على اعتراض واحد: الذكاء الاصطناعي ملوش كيان قانوني، فمين ياخد المسؤولية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#f4efec; --page:#ffffff; --ink:#251f21; --ink2:#585254; --ink4:#c0bebf;
+  --hairline:#eae9ea; --teal:#73a89a; --teal-ink:#3f6f64; --red:#ed313e;
+  --pad:24px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--sand); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.75; font-weight:400;
+}
+.page{max-width:760px; margin:0 auto; padding:20px 12px 48px}
+.card{
+  background:var(--page); border-radius:24px; padding:var(--pad);
+  box-shadow:0 2px 24px rgba(37,31,33,.07);
+}
+header.top{display:flex; flex-direction:column; gap:14px}
+.brand{font-size:12px; letter-spacing:.04em; color:var(--ink2)}
+h1{
+  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif; font-weight:600;
+  font-size:27px; line-height:1.3; margin:0; letter-spacing:-.01em;
+}
+.fact{font-size:13px; color:var(--ink2); margin:0}
+.intro{font-size:17px; line-height:1.85; margin:0; color:var(--ink)}
+section{margin-top:34px; padding-top:22px; border-top:1px solid var(--hairline)}
+section:first-of-type{border-top:0; padding-top:0}
+h2{
+  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif; font-weight:600;
+  font-size:20px; line-height:1.4; margin:0 0 14px;
+}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+.callout{
+  margin-top:26px; padding-inline-start:14px; border-inline-start:3px solid var(--ink4);
+}
+.callout h3{
+  font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif; font-weight:600;
+  font-size:15px; margin:0 0 6px;
+}
+.callout.warn{
+  border:0; background:var(--sand); border-radius:10px; padding:16px;
+}
+.facts{display:flex; flex-direction:column; margin:0}
+.facts div{
+  display:grid; grid-template-columns:104px 1fr; gap:12px; align-items:start;
+  padding:11px 0; border-bottom:1px solid var(--hairline);
+}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--ink2); font-size:14px}
+.facts dd{margin:0; font-weight:600; font-size:15px; text-align:start}
+ol.steps{list-style:none; margin:0; padding:0; counter-reset:s}
+ol.steps li{
+  display:flex; gap:12px; padding:11px 0; border-bottom:1px solid var(--hairline);
+}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{
+  counter-increment:s; content:counter(s); color:var(--ink2); font-size:14px;
+  min-width:16px; padding-top:2px;
+}
+ul.plain{margin:0; padding-inline-start:20px}
+ul.plain li{padding:5px 0}
+.q{margin-top:22px}
+.q p.label{font-weight:600; font-size:15px; margin:0 0 10px}
+.q .opts{display:flex; flex-wrap:wrap; gap:8px}
+button.opt{
+  font:inherit; font-size:14px; line-height:1.5; padding:8px 16px; cursor:pointer;
+  color:var(--ink); background:#fff; border:1px solid var(--hairline);
+  border-radius:999px; min-height:40px;
+}
+button.opt:hover{border-color:var(--ink4)}
+button.opt[aria-pressed="true"]{
+  background:var(--teal); border-color:var(--teal); color:#fff; font-weight:500;
+}
+.summary{
+  margin-top:24px; padding:16px; border:1px solid var(--hairline); border-radius:12px;
+  white-space:pre-line; font-size:15px; line-height:1.9;
+}
+.actions{display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap}
+button.copy{
+  font:inherit; font-size:14px; padding:9px 18px; border-radius:8px; cursor:pointer;
+  background:var(--ink); color:#fff; border:0; min-height:40px;
+}
+button.copy:active{opacity:.85}
+.note{font-size:13px; color:var(--ink2); margin:10px 0 0}
+.closing{margin-top:34px; padding-top:20px; border-top:1px solid var(--hairline); color:var(--ink2); font-size:13px}
+.paper p{font-size:16.5px; line-height:1.95}
+.paper h2{margin-bottom:10px}
+footer.site{text-align:center; color:var(--ink2); font-size:12px; padding:18px 8px 0}
+@media (min-width:768px){
+  :root{--pad:36px}
+  .page{padding:36px 24px 64px}
+  h1{font-size:34px}
+  .intro{font-size:18px}
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+<main class="card paper">
+
+  <header class="top">
+    <div class="brand">مهم.vip · توأم رقمي</div>
+    <h1>من يتحمل المسؤولية في التوأم الرقمي؟</h1>
+    <p class="fact">ورقة عمل للمستشار أيمن عامر · ٢١ ديسمبر ٢٠٢٦</p>
+    <p class="intro">اعتراضك كان دقيق: الذكاء الاصطناعي ملوش كيان قانوني، فلازم شخص طبيعي ياخد المسؤولية. الورقة دي بتوضح إزاي النموذج بيحقق الشرط ده بالفعل، وإيه اللي محتاج قرارك.</p>
+  </header>
+
+  <div class="callout">
+    <h3>الخلاصة في سطر</h3>
+    <p>المساعد بيجمع ويرتّب، والمستشار بيراجع ويعتمد، والمسؤولية على شخص طبيعي مرخص باسمه ومكتبه. الأداة بتقرب العميل من المكتب، ومش بتاخد مكان حد.</p>
+  </div>
+
+  <section>
+    <h2>الاعتراض زي ما هو</h2>
+    <p>قلت إن الذكاء الاصطناعي ملوش كيان: لا اعتباري ولا فردي، ومينفعش تحاسبه. وقلت كمان إنك بتعتمد عليه في العقود بنسبة كبيرة لأنك بتحط نماذجك، لكن لما بيسيب لنفسه القوانين والدفوع بيبقى فيه مشكلة. الاتنين مش اعتراض على الفكرة، هما مواصفات للتصميم.</p>
+  </section>
+
+  <section>
+    <h2>النموذج في أربع طبقات</h2>
+    <ol class="steps">
+      <li><span>العميل عارف إنه بيتكلم مع مساعد ذكي: إفصاح ثابت في أول المحادثة وفي الصفحة، مش سطر مخبّي في الشروط.</span></li>
+      <li><span>المساعد بيجمع ويرتّب، مش بيفتي: بيصنّف الطلب، بيجمع المستندات، وبيجهّز مسودة من نماذج المكتب والقوانين المحدّثة.</span></li>
+      <li><span>المستشار بيراجع ويعدّل ويوافق قبل خروج أي رد. الموافقة شرط للإرسال، مش خيار.</span></li>
+      <li><span>المسؤولية المهنية على المكتب والشخص الطبيعي المرخص. المساعد أداة، مش طرف.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>اللي يخلي المسؤولية قابلة للإثبات</h2>
+    <ul class="plain">
+      <li>كل رد متسجّل بمصدره: النموذج أو النص اللي اتبنى عليه.</li>
+      <li>مين راجعه، وامتى، وإيه اللي اتعدّل فيه.</li>
+      <li>اللي بيوصل العميل هو النسخة المعتمدة من المستشار، مش مسودة المساعد.</li>
+      <li>السجل بيتحفظ مع ملف العميل، وبيتقفل بعد الاعتماد.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>حدود الاستخدام</h2>
+    <ul class="plain">
+      <li>مفيش رد نهائي من غير اعتماد المستشار.</li>
+      <li>مفيش توقيع، ولا تمثيل قدام جهة، ولا رفع دعوى.</li>
+      <li>الحالات المستعجلة (ميعاد، جلسة، حجز) بتحوّل لبشري على طول.</li>
+      <li>مفيش وعد بميعاد ولا بنتيجة.</li>
+      <li>المسائل عالية المخاطرة بترجع للمستشار من غير مسودة أصلًا.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>نقطة النقابة</h2>
+    <p>المساعد مش بيتسجّل في النقابة ولا بيدّعي صفة محامي. الصفة والمسؤولية للمستشار المسجّل، والمساعد بيفضل أداة في مكتبه. يعني الشخص اللي القانون بيحاسبه موجود، وله اسم ورقم قيد ومكتب.</p>
+  </section>
+
+  <section>
+    <h2>بيانات العميل</h2>
+    <p>السرية مش اختيار في الشغل ده. بيانات العميل بتتحفظ في حساب المكتب، ومحدش بيشوفها غير المستشار واللي يحدده، وفيه مدة احتفاظ وطريقة حذف، والعميل بيوافق على المعالجة قبل أول سؤال. الإطار المنشور: قانون حماية البيانات الشخصية رقم ١٥١ لسنة ٢٠٢٠، وقانون المحاماة رقم ١٧ لسنة ١٩٨٣. وأنت أدرى بتفاصيل تطبيقهم.</p>
+  </section>
+
+  <section>
+    <h2>نص الإفصاح المقترح</h2>
+    <div class="callout">
+      <h3>يتقال قبل أول سؤال</h3>
+      <p>المساعد ده ذكاء اصطناعي بيشتغل لحساب مكتب المستشار أيمن عامر. بيجمع طلبك وبيجهّز مسودة رد، والمستشار بيراجعها ويعدّلها ويوافق عليها قبل ما توصلك. المساعد مش بيدّي رأيًا قانونيًا نهائيًا، ومش بيمثلك قدام أي جهة.</p>
+    </div>
+    <p class="note">الجملة دي تتقال قبل أول سؤال، وتتكرر في تذييل كل رد، وتتحفظ في أرشيف المحادثة.</p>
+  </section>
+
+  <section>
+    <h2>القرار اللي محتاج منك</h2>
+    <p>المراجعة قبل الإرسال ولا بعده؟ التوصية: قبل. المراجعة بعد الإرسال معناها إن الغلط بيوصل العميل الأول، وساعتها المسؤولية بتتحول من إدارة لإصلاح ضرر. قبل الإرسال بتخلي المكتب مسؤول من أول لحظة، والمساعد أداة تحت إشرافه.</p>
+    <p>وسؤال تاني: مين يعتمد رد في غيابك؟ لو الإجابة «محدش»، يبقى الحالات المستعجلة تتحول لمكتب تاني أو تتأجل، مش تخرج بمسودة غير معتمدة.</p>
+  </section>
+
+  <section>
+    <h2>اللي مش في الورقة دي</h2>
+    <p>الورقة دي مش رأي قانوني، ومش بديل عن صياغتك لعقد الخدمة. اتبنت على المكالمة اللي اتسجلت في ٢١ ديسمبر، وعلى البيانات التعريفية من موقعك الرسمي. عدّلها زي ما تحب، ولو فيه بند عايزه بشكل تاني تتغير صياغته.</p>
+  </section>
+
+  <p class="closing">ورقة عمل للعرض والمراجعة. مفيش حاجة اتبعتت للمكتب ولا اتنشرت.</p>
+
+</main>
+<footer class="site">مهم.vip</footer>
+</div>
+</body>
+</html>
