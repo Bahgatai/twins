@@ -98,14 +98,14 @@ section:first-of-type{border-top:0!important;padding-top:22px!important}
     <h1>دخول المكتب</h1>
     <p class="muted">المستشار أيمن عامر · مراجعة طلبات العملاء</p>
     <form id="loginForm">
-      <label for="email">الإيميل</label>
+      <label for="email">البريد الإلكتروني</label>
       <input id="email" type="email" autocomplete="username" required>
-      <label for="password">الباسورد</label>
+      <label for="password">كلمة المرور</label>
       <input id="password" type="password" autocomplete="current-password" required>
       <div class="row" style="margin-top:16px"><button class="primary" type="submit">دخول</button></div>
     </form>
     <p class="err hide" id="loginErr"></p>
-    <p class="muted" style="margin-top:16px">الصفحة دي للمكتب بس. العميل بيدخل من <a href="../client/">صفحة العميل</a>.</p>
+    <p class="muted" style="margin-top:16px">هذه الصفحة للمكتب وحده. ويدخل العميل من <a href="../client/">صفحة العميل</a>.</p>
   </section>
 
   <section id="app" class="card hide">
@@ -128,9 +128,9 @@ section:first-of-type{border-top:0!important;padding-top:22px!important}
     </div>
 
     <div id="viewLog" class="hide">
-      <div class="bar"><h2>سجل التدقيق</h2><span class="muted">append-only — مفيش تعديل ولا حذف</span></div>
+      <div class="bar"><h2>سجل التدقيق</h2><span class="muted">سجل لا يُعدّل ولا يُحذف</span></div>
       <div style="overflow-x:auto"><table id="logTable">
-        <thead><tr><th>الوقت</th><th>مين</th><th>العملية</th><th>الطلب</th><th>التغيير</th></tr></thead>
+        <thead><tr><th>الوقت</th><th>المستخدم</th><th>العملية</th><th>الطلب</th><th>التغيير</th></tr></thead>
         <tbody></tbody>
       </table></div>
     </div>
@@ -163,7 +163,7 @@ section:first-of-type{border-top:0!important;padding-top:22px!important}
     </div>
   </section>
 
-  <footer>twins.مهم.vip · مسودة عرض</footer>
+  <footer>twins.مهم.vip · نسخة تجريبية</footer>
 </div>
 
 <script type="module">
@@ -198,7 +198,7 @@ async function enter(user) {
   const lawyer = (members || []).find(m => m.role === 'lawyer');
   if (!lawyer) {
     await sb.auth.signOut();
-    $('loginErr').textContent = 'الحساب ده مش حساب مكتب. لو إنت عميل، ادخل من صفحة العميل.';
+    $('loginErr').textContent = 'هذا الحساب ليس حساب مكتب. إن كنت عميلًا، فادخل من صفحة العميل.';
     $('loginErr').classList.remove('hide');
     show('login');
     return;
@@ -216,7 +216,7 @@ async function loadRequests() {
     .select('id, created_at, status, answers, contact_name, contact_phone, contact_email, draft_reply, final_reply, reviewed_at')
     .order('created_at', { ascending: false });
   if (error) { $('reqList').innerHTML = '<p class="err">' + esc(error.message) + '</p>'; return; }
-  if (!data || !data.length) { $('reqList').innerHTML = '<p class="muted">مفيش طلبات لسه.</p>'; return; }
+  if (!data || !data.length) { $('reqList').innerHTML = '<p class="muted">لا طلبات بعد.</p>'; return; }
   $('reqList').innerHTML = data.map(r => {
     const kind = (r.answers && (r.answers['نوع الطلب'] || r.answers.kind)) || 'طلب';
     const who = r.contact_name || r.contact_email || r.contact_phone || 'عميل';
@@ -235,14 +235,14 @@ async function openRequest(id) {
   const answers = data.answers || {};
   $('dFacts').innerHTML = Object.keys(answers).map(k => '<dt>' + esc(k) + '</dt><dd>' + esc(answers[k]) + '</dd>').join('') +
     '<dt>العميل</dt><dd>' + esc(data.contact_name || '—') + '</dd>' +
-    '<dt>تليفون</dt><dd>' + esc(data.contact_phone || '—') + '</dd>' +
-    '<dt>إيميل</dt><dd>' + esc(data.contact_email || '—') + '</dd>' +
+    '<dt>الهاتف</dt><dd>' + esc(data.contact_phone || '—') + '</dd>' +
+    '<dt>البريد الإلكتروني</dt><dd>' + esc(data.contact_email || '—') + '</dd>' +
     '<dt>الحالة</dt><dd>' + (STATUS[data.status] || data.status) + '</dd>';
   $('draft').value = data.final_reply || data.draft_reply || '';
   $('draft').dataset.draft = data.draft_reply || '';
   $('dHonesty').textContent = data.draft_source === 'model'
-    ? 'دي مسودة من المساعد الذكي. مش رد نهائي، ومش بيخرج للعميل غير بعد اعتمادك.'
-    : 'مسودة مبنية على إجابات العميل وقوالب المكتب. المساعد الذكي ما كتبهاش. عدّلها أو اكتب ردك، وبعدين اعتمدها.';
+    ? 'هذه مسودة من المساعد الذكي، وليست ردًا نهائيًا، ولا تخرج للعميل إلا بعد اعتمادك.'
+    : 'مسودة مبنية على إجابات العميل وقوالب المكتب، لم يكتبها المساعد الذكي. عدّلها أو اكتب ردك، ثم اعتمدها.';
   $('dApproved').classList.toggle('hide', data.status !== 'approved');
   if (data.status === 'approved') {
     $('dApprovedText').textContent = data.final_reply || '';
@@ -267,9 +267,9 @@ async function loadAudit(requestId) {
       '</td><td class="muted">' + esc((e.request_id || '').slice(0, 8)) + '</td><td class="diff">' + esc(diff) + '</td></tr>';
   }).join('');
   if (requestId) {
-    $('dAuditTable').innerHTML = rows || '<tr><td class="muted">مفيش حركات على الطلب ده لسه.</td></tr>';
+    $('dAuditTable').innerHTML = rows || '<tr><td class="muted">لا حركات على هذا الطلب بعد.</td></tr>';
   } else {
-    $('logTable').querySelector('tbody').innerHTML = rows || '<tr><td class="muted" colspan="5">مفيش حركات لسه.</td></tr>';
+    $('logTable').querySelector('tbody').innerHTML = rows || '<tr><td class="muted" colspan="5">لا حركات بعد.</td></tr>';
   }
 }
 
@@ -313,7 +313,7 @@ $('saveDraft').addEventListener('click', async () => {
 $('approve').addEventListener('click', async () => {
   if (!current) return;
   const text = $('draft').value.trim();
-  if (!text) { $('dErr').textContent = 'مينفعش تعتمد رد فاضي.'; $('dErr').classList.remove('hide'); return; }
+  if (!text) { $('dErr').textContent = 'لا يمكن اعتماد رد فارغ.'; $('dErr').classList.remove('hide'); return; }
   $('approve').disabled = true;
   const { data: { user } } = await sb.auth.getUser();
   const before = current.final_reply || current.draft_reply || '';
