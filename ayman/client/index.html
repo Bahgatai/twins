@@ -135,7 +135,9 @@ async function loadDocs(r){
   if(!docs||!docs.length){ box.innerHTML='<p class="by">لا مستندات في هذا الطلب.</p>'; return; }
   let html="";
   for(const d of docs){
-    const f=await api(`/rest/v1/clause_findings?select=clause_ref,severity,reason,suggestion&document_id=eq.${d.id}&order=clause_ref.asc`);
+    let f=await api(`/rest/v1/clause_findings?select=clause_ref,severity,reason,suggestion&document_id=eq.${d.id}`);
+    const rank={high:0,medium:1,clean:2};
+    f=(f||[]).sort((a,b)=>(rank[a.severity]??3)-(rank[b.severity]??3));
     const bad=(f||[]).filter(x=>x.severity!=="clean").length;
     html+=`<div class="count">${esc(d.filename)} · <b>${ar((f||[]).length)}</b> بندًا تم فحصها · <b>${ar(bad)}</b> مخالفات</div>`;
     (f||[]).forEach(x=>{
