@@ -13,10 +13,10 @@
 <div id="login" class="wrap main" style="max-width:440px">
   <div class="card" style="padding:26px">
     <h2 style="margin:0 0 6px;font-size:21px;font-weight:700">دخول العملاء</h2>
-    <p class="muted" style="font-size:13.5px;margin:0 0 18px">بريدك وكلمة السر التي أنشأتها. ملفك خاص بك وحدك.</p>
+    <p class="muted" style="font-size:13.5px;margin:0 0 18px">البريد الإلكتروني وكلمة المرور التي أنشأتها. ملفك خاص بك وحدك.</p>
     <form id="loginform" style="display:grid;gap:11px">
       <input id="email" type="email" required placeholder="البريد الإلكتروني" autocomplete="username" style="font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#f7f9fc">
-      <input id="pass" type="password" required placeholder="كلمة السر" autocomplete="current-password" style="font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#f7f9fc">
+      <input id="pass" type="password" required placeholder="كلمة المرور" autocomplete="current-password" style="font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#f7f9fc">
       <button type="submit" class="btn" style="margin-top:4px">دخول</button>
       <div id="err" class="muted" style="color:var(--red);min-height:20px;font-size:12.5px"></div>
     </form>
@@ -41,7 +41,7 @@
       </aside>
 
       <main class="panel">
-        <div class="panel-head"><h2 id="convtitle">المحادثة</h2><span class="badge gold">مساعد + مستشار</span></div>
+        <div class="panel-head"><h2 id="convtitle">المحادثة</h2><span class="badge gold">المساعد والمستشار</span></div>
         <div class="conv" id="conv"></div>
         <div class="composer" id="composer" hidden>
           <textarea id="newbody" rows="2" placeholder="اكتب سؤالك للمساعد…"></textarea>
@@ -64,7 +64,7 @@
               <div class="avatar" style="padding:0;overflow:hidden"><img src="/ayman/assets/portrait.jpg" alt="المستشار أيمن عامر" style="width:100%;height:100%;object-fit:cover;object-position:center 20%"></div>
               <div><b>المستشار أيمن عامر</b><span>محامي بالنقض والدستورية والإدارية العليا</span></div>
             </div>
-            <p class="muted" style="font-size:12.5px;margin:12px 0 12px">هذه قراءة مساعد، ويظل الرأي النهائي للمستشار. حوّل الملف إليه ليقرأه بنفسه.</p>
+            <p class="muted" style="font-size:12.5px;margin:12px 0 12px">هذه قراءة مساعد، والرأي النهائي للمستشار. حوّل الملف إليه ليقرأه بنفسه.</p>
             <button class="btn dark" id="escalate" style="width:100%">حوّل الملف للمستشار</button>
             <div class="muted" id="escstate" style="font-size:12px;margin-top:8px"></div>
             <div class="muted" style="font-size:11.5px;margin-top:10px">مدينة نصر · عباس العقاد — القاهرة الجديدة · التجمع الأول</div>
@@ -96,7 +96,7 @@ document.getElementById("loginform").onsubmit=async e=>{
   try{
     const b=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:document.getElementById("email").value,password:document.getElementById("pass").value})});
     TOK=b.access_token; localStorage.setItem("twins_tok",TOK); start();
-  }catch(ex){ document.getElementById("err").textContent="الدخول لم ينجح. راجع البريد وكلمة السر."; }
+  }catch(ex){ document.getElementById("err").textContent="تعذّر الدخول. راجع البريد وكلمة المرور."; }
 };
 document.getElementById("logout").onclick=e=>{e.preventDefault();localStorage.removeItem("twins_tok");location.reload();};
 async function start(){
@@ -112,7 +112,7 @@ async function loadAllowance(){
     if(!s||s.plan==null){ el.textContent=""; cl.textContent="يُحسب الطلب من رصيد الاشتراك"; return; }
     el.innerHTML=`<span class="badge ${s.at_limit?"amber":""}">متبقي ${ar(s.left)} من ${ar(s.allowance)} طلبًا هذا الشهر</span>`;
     const ov=s.overage||{};
-    cl.textContent = s.at_limit ? `وصلت للحد · الطلب القادم استشارة ${ar(ov.consultation)} جنيه قبل الإرسال`
+    cl.textContent = s.at_limit ? `بلغت الحد · الطلب التالي استشارة بـ${ar(ov.consultation)} جنيه، تُعرض قبل الإرسال`
                                 : `هذا الطلب يُحسب من رصيدك · متبقي ${ar(s.left)}`;
   }catch(e){ document.getElementById("allowance").textContent=""; }
 }
@@ -126,7 +126,7 @@ async function loadReqs(){
     const li=document.createElement("li");
     const t=(r.answers&&(r.answers.subject||r.answers.q1))||"طلب";
     li.innerHTML=`<b>${esc(t)}</b><div class="m"><span>${new Date(r.created_at).toLocaleDateString("ar-EG")}</span>
-      <span class="badge ${r.status==="approved"?"":"amber"}" style="padding:2px 8px">${r.status==="approved"?"تمت المراجعة":"جاري مراجعة المستشار"}</span>
+      <span class="badge ${r.status==="approved"?"":"amber"}" style="padding:2px 8px">${r.status==="approved"?"تمت المراجعة":"جاري المراجعة"}</span>
       <span style="color:var(--muted)">${esc(r.case_ref||"")}</span></div>`;
     li.onclick=()=>{ [...ul.children].forEach(c=>c.classList.remove("on")); li.classList.add("on"); openReq(r); };
     ul.appendChild(li);
@@ -144,7 +144,7 @@ async function openReq(r){
   if(!msgs.length) html+='<p class="muted" style="font-size:13px">لا رسائل في هذا الطلب بعد.</p>';
   for(const m of msgs){
     let st=null; try{ st=await api("/rest/v1/rpc/message_state",{method:"POST",body:JSON.stringify({p_message:m.id})}); }catch(e){}
-    const label = st ? st.label : "جاري مراجعة المستشار";
+    const label = st ? st.label : "جاري المراجعة";
     const basis = (st&&st.basis&&st.basis.length)
       ? `<div class="basis"><b>الأساس القانوني:</b> ${st.basis.map(c=>`${esc(c.source)}${c.article?"، المادة "+esc(c.article):""}${c.quote?` — «${esc(c.quote)}»`:""}`).join(" · ")}</div>` : "";
     const disc = m.disclaimer?`<div class="disc">${esc(m.disclaimer)}</div>`:"";
@@ -155,7 +155,7 @@ async function openReq(r){
       ${m.direction==="out"?`<div class="state ${label==="تمت المراجعة"?"ok":"wait"}">${label}</div>`:""}</div></div></div>`;
   }
   if(msgs.length && msgs[msgs.length-1].direction==="out"){
-    html+=`<div class="chips"><button class="chip">وإزاي أثبت الإنذار؟</button><button class="chip">هل مدة التقادم اتحركت؟</button><button class="chip">عايز أعرف مصاريف القضية</button></div>`;
+    html+=`<div class="chips"><button class="chip">كيف أُثبت الإنذار؟</button><button class="chip">هل بدأت مدة التقادم؟</button><button class="chip">ما مصروفات القضية؟</button></div>`;
   }
   conv.innerHTML=html; loadDocs(r);
 }
@@ -183,7 +183,7 @@ document.getElementById("export").onclick=async e=>{
   e.preventDefault(); if(!STATE.sel) return;
   const s=await api("/rest/v1/rpc/file_summary",{method:"POST",body:JSON.stringify({p_request:STATE.sel.id})});
   const rows=(s.messages||[]).map(m=>`<div style="margin:0 0 18px">
-    <div style="font-size:12px;color:#657183">${m.direction==="out"?"المكتب":"العميل"} · ${new Date(m.at).toLocaleString("ar-EG")}${m.direction==="out"?" · "+(m.approved?"تمت المراجعة":"جاري مراجعة المستشار"):""}</div>
+    <div style="font-size:12px;color:#657183">${m.direction==="out"?"المكتب":"العميل"} · ${new Date(m.at).toLocaleString("ar-EG")}${m.direction==="out"?" · "+(m.approved?"تمت المراجعة":"جاري المراجعة"):""}</div>
     <div style="font-size:14px;line-height:1.9">${esc(m.body)}</div>
     ${(m.basis&&m.basis.length)?`<div style="font-size:12px;color:#657183">الأساس: ${m.basis.map(c=>esc(c.source)+(c.article?"، المادة "+esc(c.article):"")).join(" · ")}</div>`:""}</div>`).join("");
   const w=window.open("","_blank");
@@ -206,7 +206,7 @@ document.getElementById("escalate").onclick=async()=>{
   btn.disabled=true; btn.textContent="جارٍ التحويل…";
   try{
     const r=await api("/rest/v1/rpc/request_escalation",{method:"POST",body:JSON.stringify({p_request:STATE.sel.id})});
-    msg.textContent="تم تحويل الملف — "+(r&&r.case_ref?r.case_ref:"")+" · المستشار هيقرأه بنفسه";
+    msg.textContent="تم تحويل الملف — "+(r&&r.case_ref?r.case_ref:"")+" · سيقرأه المستشار بنفسه";
     btn.textContent="محوّل للمستشار";
     loadReqState();
   }catch(e){ btn.disabled=false; btn.textContent="حوّل الملف للمستشار"; msg.textContent="لم يتم التحويل: "+e.message; }
