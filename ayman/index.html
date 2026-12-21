@@ -8,9 +8,9 @@
 .pb{background:#0a1524;color:#f2f6fb}
 .pb .wrap{max-width:1160px}
 /* hero */
-.pb-hero{display:grid;grid-template-columns:440px minmax(0,1fr);gap:52px;align-items:end;padding:44px 0 54px}
+.pb-hero{display:grid;grid-template-columns:420px minmax(0,1fr);gap:52px;align-items:center;padding:44px 0 54px}
 .shot{position:relative;border-radius:4px;overflow:hidden;background:#132239;border:1px solid rgba(200,162,74,.35);aspect-ratio:4/5;display:grid;place-items:center}
-.shot img{width:100%;height:100%;object-fit:cover;display:none}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:none}
 .shot.has img{display:block}
 .shot .mono{font-size:84px;font-weight:700;color:rgba(224,194,116,.9);letter-spacing:.04em}
 .shot.has .mono{display:none}
@@ -39,7 +39,10 @@
 .proof b{display:block;font-size:26px;font-weight:700;color:var(--navy);letter-spacing:-.02em}
 .proof span{font-size:12.5px;color:var(--muted);line-height:1.7;display:block;margin-top:4px}
 /* voice */
-.voice{background:#fff;border-inline-start:3px solid var(--gold);padding:22px 26px;margin:30px 0 0;font-size:16px;line-height:2;color:#26313f;max-width:70ch}
+.storyfoot{display:grid;grid-template-columns:360px minmax(0,1fr);gap:26px;align-items:center;margin-top:34px}
+.storyimg{border-radius:16px;overflow:hidden;border:1px solid #e2e6ee}
+.storyimg img{display:block;width:100%;height:auto}
+.voice{background:#fff;border-inline-start:3px solid var(--gold);padding:24px 26px;margin:30px 0 0;font-size:18px;line-height:2;color:#26313f}
 .voice span{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
 /* plans */
 .plans-pb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -56,7 +59,7 @@
 .faq2 details{background:#fff;border:1px solid #e2e6ee;border-radius:12px;padding:15px 18px;font-size:14.5px}
 .faq2 summary{cursor:pointer;font-weight:600}
 .faq2 p{margin:9px 0 0;color:var(--muted);font-size:14px;line-height:1.95}
-@media(max-width:900px){.pb-hero{grid-template-columns:1fr;gap:24px;padding:26px 0 36px}
+@media(max-width:900px){.storyfoot{grid-template-columns:1fr}.pb-hero{grid-template-columns:1fr;gap:24px;padding:26px 0 36px}
 .shot{max-width:300px}.pb-name{font-size:42px}.pb-line{font-size:17px}
 .pb-quote blockquote{font-size:24px}.story,.plans-pb{grid-template-columns:1fr}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
@@ -76,7 +79,7 @@
       <div>
         <div class="eyebrow" style="margin-bottom:14px">محامي بالنقض · القاهرة الجديدة</div>
         <h1 class="pb-name"><small>المستشار</small>أيمن عامر</h1>
-        <p class="pb-line">محامٍ بالنقض، ومستشار في الحوكمة ومكافحة الفساد. تكلّمني، وأنا اللي أقرأ ملفك وأعتمده — مش موظف ولا روبوت.</p>
+        <p class="pb-line">محامي بالنقض والدستورية والإدارية العليا، وأمين عام الاتحاد العربي لمكافحة التزوير والتزييف. تكلّمني، وأنا اللي أقرأ ملفك وأعتمده — مش موظف ولا روبوت.</p>
         <div class="pb-cta">
           <a class="btn big" href="#plans">اشترك</a>
           <a class="btn ghost" href="/ayman/chat/">جرّب المحادثة</a>
@@ -86,8 +89,8 @@
     </div>
 
     <div class="pb-quote">
-      <blockquote>«أنا راجل قانون، وأفهم أن <span>العقد شريعة المتعاقدين</span>، وعشان كده برنامجي هيكون عبارة عن عقد اتفاق بيني وبينكم.»</blockquote>
-      <cite>من بيانه المنشور لأهل الدائرة</cite>
+      <blockquote>«ليس من الضرورى أن تطفى أنوار الآخرين <span>لتجعل نورك يضىء</span>… الفعل الطيب هو الرائحة الزكية التى يشمها الناس منك.»</blockquote>
+      <cite>من كلامه في صفحته</cite>
     </div>
   </div>
 </div>
@@ -97,7 +100,7 @@
     <h2>الراجل قبل المكتب</h2>
     <div class="story">
       <div><b>٢٥ سنة في نفس المكان</b><p>عشت تطور المنطقة وشفت مشاكلها وساهمت في حلها — القطامية، بدر، الشروق، والتجمع بأقسامه. اللي بيعرف الأرض بيعرف يتعامل مع مشاكلها.</p></div>
-      <div><b>قارئ للعقد قبل أن يكون محاميًا</b><p>أشتغل بالنقض والدستورية والإدارية العليا، والحوكمة ومكافحة الفساد، والعقود. وأول حاجة بعملها في أي ملف: أقرأ الورق قبل ما أتكلم.</p></div>
+      <div><b>قارئ للعقد قبل أن يكون محاميًا</b><p>أشتغل بالنقض والدستورية والإدارية العليا، وأمين عام الاتحاد العربي لمكافحة التزوير والتزييف. وأول حاجة بعملها في أي ملف: أقرأ الورق قبل ما أتكلم.</p></div>
       <div><b>الاعتماد باسمي</b><p>مش هتلاقي رد بيخرج من المكتب من غير ما أقراه. ولو المساعد كتب قراءة، بتظهر في ملفك بشارة إنها قراءة مساعد لحد ما أعتمدها.</p></div>
     </div>
     <div class="proof">
@@ -106,8 +109,11 @@
       <div><b>٤</b><span>مجالات: النقض، الدستورية، الحوكمة، العقود</span></div>
       <div><b>١٠٠٪</b><span>من الردود تُعتمد من المستشار قبل أن تصلك</span></div>
     </div>
-    <div class="voice">«نضع عملاءنا في مقدمة أولوياتنا، ونسعى دائمًا لتقديم الدعم والإرشاد اللازم بكل احترافية واحترام للوقت والخصوصية.»
-      <span>من كلمة المكتب على موقعه</span></div>
+    <div class="storyfoot">
+      <div class="storyimg"><img src="/ayman/assets/story.jpg" alt="المستشار أيمن عامر"></div>
+      <div class="voice" style="margin:0">«الناس هم زينة الحياة، وهم السند والأهل.»
+        <span>من كلامه في صفحته</span></div>
+    </div>
   </div>
 </div>
 
