@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ملفي · مكتب المستشار أيمن عامر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#f4efec;--page:#fff;--ink:#251f21;--ink2:#585254;--ink4:#c0bebf;--hair:#eae9ea;--teal:#73a89a;--teal-ink:#3f6f64;--red:#ed313e;--amber:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;font-size:15px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:16px 12px 60px}
+.card{background:var(--page);border-radius:20px;padding:20px;box-shadow:0 2px 20px rgba(37,31,33,.07)}
+h1{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:22px;margin:0 0 4px}
+h2{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-size:17px;margin:0 0 10px}
+.muted{color:var(--ink2);font-size:13px}
+label{display:block;font-size:13px;color:var(--ink2);margin:12px 0 4px}
+input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--hair);border-radius:10px;background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--hair);background:#fff;padding:9px 16px;min-height:40px}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.item{border:1px solid var(--hair);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.item:hover{border-color:var(--ink4)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.badge{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--sand);color:var(--ink2);white-space:nowrap}
+.badge.approved{background:#e8f2ef;color:var(--teal-ink)}
+.badge.rejected{background:#fdecee;color:var(--red)}
+.msg{border:1px solid var(--hair);border-radius:14px;padding:14px;margin:12px 0}
+.msg.out{background:#fbfdfc;border-color:#dbeae5}
+.msg .who{font-size:12px;color:var(--ink2);margin-bottom:6px}
+.msg .body{white-space:pre-wrap;font-size:15.5px;line-height:1.95}
+.mark{margin-top:12px;padding-top:10px;border-top:1px solid var(--hair);font-size:15px;font-weight:600}
+.mark.reviewed{color:var(--teal-ink)}
+.mark.pending{color:var(--amber)}
+.docs{font-size:14px;color:var(--ink2)}
+.err{color:var(--red);font-size:13px;margin-top:10px}
+.hide{display:none!important}
+footer{text-align:center;color:var(--ink2);font-size:12px;padding:18px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="login" class="card">
+    <h1>ملفي</h1>
+    <p class="muted">مكتب المستشار أيمن عامر · طلباتك وردود المكتب المعتمدة</p>
+    <form id="loginForm">
+      <label for="email">الإيميل اللي بعت بيه الطلب</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">الباسورد</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <div class="row" style="margin-top:16px">
+        <button class="primary" type="submit">دخول</button>
+        <button type="button" id="signup">حساب جديد</button>
+      </div>
+    </form>
+    <p class="err hide" id="loginErr"></p>
+    <p class="muted" style="margin-top:14px">لو بعت طلبك من غير حساب، سجّل بنفس الإيميل وهتلاقي طلباتك.</p>
+  </section>
+
+  <section id="app" class="card hide">
+    <div class="bar">
+      <div><h1>ملفي</h1><p class="muted" id="whoami"></p></div>
+      <div class="row"><button id="signOut">خروج</button></div>
+    </div>
+    <h2>طلباتي</h2>
+    <div id="reqList"></div>
+  </section>
+
+  <section id="detail" class="card hide">
+    <div class="bar"><h2 id="dTitle">الطلب</h2><button id="back">رجوع</button></div>
+    <div id="thread"></div>
+    <h2 style="margin-top:18px">المستندات</h2>
+    <div class="docs" id="docs">مفيش مستندات مرفوعة.</div>
+    <h2 style="margin-top:18px">الخط الزمني</h2>
+    <div class="docs" id="timeline"></div>
+  </section>
+
+  <footer>twins.مهم.vip · مسودة عرض</footer>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = 'https://vdfjwqpupnvplnszenfn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_XJAjrirx-qzebMEdhkV51w_eX3LBlwG';
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { db: { schema: 'twins' } });
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (iso) => iso ? new Date(iso).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
+const STATUS = { new: 'جديد', draft: 'تحت المراجعة', approved: 'تم الرد', rejected: 'مغلق' };
+
+function show(which){ for (const id of ['login','app','detail']) $(id).classList.add('hide'); $(which).classList.remove('hide'); }
+
+async function boot(){
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { show('login'); return; }
+  await enter(session.user);
+}
+
+async function enter(user){
+  $('whoami').textContent = user.email || '';
+  const { error } = await sb.rpc('claim_requests');
+  if (error) console.warn('claim', error.message);
+  show('app');
+  await loadRequests();
+}
+
+async function loadRequests(){
+  const { data, error } = await sb.from('requests')
+    .select('id, created_at, status, answers')
+    .order('created_at', { ascending: false });
+  if (error) { $('reqList').innerHTML = '<p class="err">' + esc(error.message) + '</p>'; return; }
+  if (!data || !data.length) { $('reqList').innerHTML = '<p class="muted">مفيش طلبات على الإيميل ده لسه.</p>'; return; }
+  $('reqList').innerHTML = data.map(r => {
+    const kind = (r.answers && (r.answers['نوع الطلب'] || r.answers.kind)) || 'طلب';
+    return '<div class="item" data-id="' + r.id + '"><div class="top"><div><strong>' + esc(kind) + '</strong>' +
+      '<div class="muted">' + fmt(r.created_at) + '</div></div>' +
+      '<span class="badge ' + r.status + '">' + (STATUS[r.status] || r.status) + '</span></div></div>';
+  }).join('');
+  document.querySelectorAll('#reqList .item').forEach(el => el.addEventListener('click', () => openRequest(el.dataset.id)));
+}
+
+async function openRequest(id){
+  const { data: req } = await sb.from('requests').select('*').eq('id', id).single();
+  if (!req) return;
+  $('dTitle').textContent = 'طلب ' + fmt(req.created_at);
+
+  const { data: msgs } = await sb.from('messages').select('id, direction, body, created_at').eq('request_id', id).order('created_at');
+  const { data: approvals } = await sb.from('events').select('message_id, created_at, action').eq('request_id', id).eq('action', 'approved');
+  const approvedIds = new Set((approvals || []).map(a => a.message_id).filter(Boolean));
+
+  const list = (msgs && msgs.length) ? msgs : [];
+  $('thread').innerHTML = list.length ? list.map(m => {
+    if (m.direction === 'in') {
+      return '<div class="msg"><div class="who">إنت · ' + fmt(m.created_at) + '</div><div class="body">' + esc(m.body) + '</div></div>';
+    }
+    const reviewed = approvedIds.has(m.id);
+    return '<div class="msg out"><div class="who">المكتب · ' + fmt(m.created_at) + '</div>' +
+      '<div class="body">' + esc(m.body) + '</div>' +
+      '<div class="mark ' + (reviewed ? 'reviewed' : 'pending') + '">' + (reviewed ? 'تمت المراجعة' : 'جاري المراجعة') + '</div></div>';
+  }).join('') : '<p class="muted">مفيش رسائل لسه.</p>';
+
+  const { data: docs } = await sb.from('documents').select('filename, note, created_at').eq('request_id', id);
+  $('docs').innerHTML = (docs && docs.length)
+    ? docs.map(d => '<div>' + esc(d.filename) + (d.note ? ' — ' + esc(d.note) : '') + ' <span class="muted">(' + fmt(d.created_at) + ')</span></div>').join('')
+    : 'مفيش مستندات مرفوعة.';
+
+  const events = [
+    { t: req.created_at, txt: 'وصل طلبك للمكتب' },
+    ...(list.filter(m => m.direction === 'in').map(m => ({ t: m.created_at, txt: 'أرسلت رسالة' }))),
+    ...(list.filter(m => m.direction === 'out').map(m => ({ t: m.created_at, txt: 'رد من المكتب' }))),
+    ...((approvals || []).map(a => ({ t: a.created_at, txt: 'اعتماد الرد من المستشار' }))),
+  ].sort((a, b) => new Date(a.t) - new Date(b.t));
+  $('timeline').innerHTML = events.map(e => '<div>' + fmt(e.t) + ' — ' + esc(e.txt) + '</div>').join('');
+
+  show('detail');
+}
+
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('loginErr').classList.add('hide');
+  const { data, error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+  if (error) { $('loginErr').textContent = error.message; $('loginErr').classList.remove('hide'); return; }
+  await enter(data.user);
+});
+
+$('signup').addEventListener('click', async () => {
+  $('loginErr').classList.add('hide');
+  const email = $('email').value.trim(), password = $('password').value;
+  if (!email || password.length < 8) { $('loginErr').textContent = 'اكتب إيميل وباسورد ٨ حروف على الأقل.'; $('loginErr').classList.remove('hide'); return; }
+  const { data, error } = await sb.auth.signUp({ email, password });
+  if (error) { $('loginErr').textContent = error.message; $('loginErr').classList.remove('hide'); return; }
+  if (!data.session) { $('loginErr').textContent = 'اتعمل الحساب. أكّد الإيميل من الرسالة اللي وصلتك وبعدين ادخل.'; $('loginErr').classList.remove('hide'); return; }
+  await enter(data.user);
+});
+
+$('signOut').addEventListener('click', async () => { await sb.auth.signOut(); show('login'); });
+$('back').addEventListener('click', async () => { show('app'); await loadRequests(); });
+boot();
+</script>
+</body>
+</html>
