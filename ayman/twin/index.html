@@ -34,7 +34,7 @@
   <section class="hero">
     <div class="eyebrow">التوأم الرقمي</div>
     <h1>مساعد يقرأ طلبك، ومستشار يعتمده.</h1>
-    <p>جاوب على خمسة أسئلة، والمساعد يبني طلبك ويصنّفه ويقترح أساسه. ويظل الرد النهائي بيد المستشار، ويظهر في ملفك موسومًا بما يفيد أنه روجع واعتُمد.</p>
+    <p>أجب عن خمسة أسئلة، ويبني المساعد طلبك ويصنّفه ويقترح أساسه القانوني. ويبقى الرد النهائي للمستشار، ويظهر في ملفك موسومًا بما يفيد أنه روجع واعتُمد.</p>
     <div class="row"><a class="btn" href="#intake">ابدأ الأسئلة</a><a class="btn ghost" href="/ayman/client/">ملفي</a></div>
     <div class="facts">
       <div>الاسم: المستشار أيمن عامر</div>
@@ -53,63 +53,63 @@
           <button type="button" class="opt" aria-pressed="false">نزاع أو مطالبة</button>
           <button type="button" class="opt" aria-pressed="false">استشارة عامة</button>
           <button type="button" class="opt" aria-pressed="false">تحكيم أو قضاء</button>
-          <button type="button" class="opt" aria-pressed="false">حاجة تانية</button>
+          <button type="button" class="opt" aria-pressed="false">غير ذلك</button>
         </div>
       </div>
-      <div class="q" data-q="مين صاحب الطلب" data-key="party">
-        <p class="label">مين صاحب الطلب</p>
+      <div class="q" data-q="صفة صاحب الطلب" data-key="party">
+        <p class="label">صفة صاحب الطلب</p>
         <div class="opts">
           <button type="button" class="opt" aria-pressed="false">شركة</button>
           <button type="button" class="opt" aria-pressed="false">فرد</button>
-          <button type="button" class="opt" aria-pressed="false">مش متأكد</button>
+          <button type="button" class="opt" aria-pressed="false">غير محدد</button>
         </div>
       </div>
-      <div class="q" data-q="المستندات اللي معاك" data-key="docs">
-        <p class="label">المستندات اللي معاك</p>
+      <div class="q" data-q="المستندات المتاحة" data-key="docs">
+        <p class="label">المستندات المتاحة</p>
         <div class="opts">
           <button type="button" class="opt" aria-pressed="false">عقود موقعة</button>
           <button type="button" class="opt" aria-pressed="false">مراسلات أو إيصالات</button>
-          <button type="button" class="opt" aria-pressed="false">مفيش مستندات لسه</button>
+          <button type="button" class="opt" aria-pressed="false">لا مستندات بعد</button>
         </div>
       </div>
-      <div class="q" data-q="فيه ميعاد قريب" data-key="deadline">
-        <p class="label">فيه ميعاد قريب</p>
+      <div class="q" data-q="هل هناك ميعاد قريب" data-key="deadline">
+        <p class="label">هل هناك ميعاد قريب</p>
         <div class="opts">
           <button type="button" class="opt" aria-pressed="false">خلال أسبوع</button>
           <button type="button" class="opt" aria-pressed="false">خلال شهر</button>
-          <button type="button" class="opt" aria-pressed="false">مفيش ميعاد</button>
+          <button type="button" class="opt" aria-pressed="false">لا ميعاد</button>
         </div>
       </div>
-      <div class="q" data-q="عايز إيه من المكتب" data-key="ask">
-        <p class="label">عايز إيه من المكتب</p>
+      <div class="q" data-q="المطلوب من المكتب" data-key="ask">
+        <p class="label">المطلوب من المكتب</p>
         <div class="opts">
           <button type="button" class="opt" aria-pressed="false">رأي قانوني مكتوب</button>
           <button type="button" class="opt" aria-pressed="false">مراجعة عقد</button>
           <button type="button" class="opt" aria-pressed="false">صياغة مستند</button>
           <button type="button" class="opt" aria-pressed="false">تمثيل في نزاع</button>
-          <button type="button" class="opt" aria-pressed="false">مش متأكد</button>
+          <button type="button" class="opt" aria-pressed="false">غير محدد</button>
         </div>
       </div>
     </div>
   </section>
 
   <section class="sect">
-    <div class="sect-head"><h2>طلبك</h2><span class="badge grey" id="count">مفيش إجابات لسه</span></div>
-    <p class="summary" id="summary" aria-live="polite">اختار إجابة على الأقل، والرسالة هتتكتب هنا.</p>
+    <div class="sect-head"><h2>طلبك</h2><span class="badge grey" id="count">لم تُجب بعد</span></div>
+    <p class="summary" id="summary" aria-live="polite">اختر إجابة واحدة على الأقل، وستُكتب الرسالة هنا.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-      <button type="button" class="copy" id="copy">انسخ الرسالة</button>
+      <button type="button" class="copy" id="copy">نسخ الرسالة</button>
       <a class="btn line" href="/ayman/client/">افتح ملفي</a>
     </div>
-    <div class="callout">الرسالة بتتبني من إجاباتك وبس. المساعد ما بيدّعيش حقائق عنك، وأي ميعاد مكتوب في مستند هو اللي بيتحسب، مش تقدير.</div>
+    <div class="callout">تُبنى الرسالة من إجاباتك وحدها. ولا ينسب المساعد إليك واقعة لم تذكرها، والميعاد المعتبر هو المثبت في المستند، لا تقديرًا من المساعد.</div>
   </section>
 
   <section class="sect">
-    <div class="sect-head"><h2>إزاي بيشتغل</h2></div>
+    <div class="sect-head"><h2>كيف يعمل المساعد</h2></div>
     <ul class="steps">
-      <li><b>١</b><span>بتجاوب على الأسئلة، والمساعد بيبني طلبًا منظمًا ويصنّفه: إنذار، عقد، نزاع، أو استشارة.</span></li>
-      <li><b>٢</b><span>بيقرأ مستنداتك ويبيّن البنود اللي عليها ملاحظة، ودرجة كل ملاحظة.</span></li>
-      <li><b>٣</b><span>بيكتب قراءته ومعاها الأساس القانوني من مصادر المكتب، وبتظهر في ملفك بشارة «جاري مراجعة المستشار».</span></li>
-      <li><b>٤</b><span>المستشار بيراجع ويعدّل ويعتمد، والرسالة بتبقى «تمت المراجعة».</span></li>
+      <li><b>١</b><span>تجيب عن الأسئلة، فيبني المساعد طلبًا منظمًا ويصنّفه: إنذار، أو عقد، أو نزاع، أو استشارة.</span></li>
+      <li><b>٢</b><span>يقرأ مستنداتك، ويبيّن البنود التي عليها ملاحظة، ودرجة كل ملاحظة.</span></li>
+      <li><b>٣</b><span>يكتب قراءته ومعه الأساس القانوني من مصادر المكتب، وتظهر في ملفك بعلامة «جاري المراجعة».</span></li>
+      <li><b>٤</b><span>يراجع المستشار ويعدّل ويعتمد، فتصير الرسالة «تمت المراجعة».</span></li>
     </ul>
   </section>
 
@@ -136,17 +136,17 @@
   function build() {
     var picked = groups.filter(function (g) { return answers[g.dataset.key]; });
     if (!picked.length) {
-      summary.textContent = 'اختار إجابة على الأقل، والرسالة هتتكتب هنا.';
-      count.textContent = 'مفيش إجابات لسه. الرسالة بتتبني من إجاباتك وبس.';
+      summary.textContent = 'اختر إجابة واحدة على الأقل، وستُكتب الرسالة هنا.';
+      count.textContent = 'لم تُجب بعد. تُبنى الرسالة من إجاباتك وحدها.';
       return '';
     }
-    var lines = ['السلام عليكم، عايز أطلب استشارة من مكتب المستشار أيمن عامر.'];
+    var lines = ['السلام عليكم، أطلب استشارة من مكتب المستشار أيمن عامر.'];
     picked.forEach(function (g) {
       lines.push(g.dataset.q + ': ' + answers[g.dataset.key]);
     });
     var text = lines.join('\n');
     summary.textContent = text;
-    count.textContent = picked.length + ' من ' + groups.length + ' أسئلة اتجاوبت. الرسالة بتتنسخ وتتبعت للمكتب بإيدك.';
+    count.textContent = 'أُجيب عن ' + picked.length + ' من ' + groups.length + '. تُنسخ الرسالة وتُرسل إلى المكتب بنفسك.';
     return text;
   }
 
