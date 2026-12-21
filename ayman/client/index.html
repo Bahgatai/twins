@@ -41,14 +41,9 @@
       </aside>
 
       <main class="panel">
-        <div class="panel-head"><h2 id="convtitle">محادثة المساعد</h2><span class="badge gold">مساعد + مستشار</span></div>
-        <div class="conv" id="conv"></div>
-        <div class="composer" id="composer" hidden>
-          <textarea id="newbody" rows="2" placeholder="اكتب سؤالك للمساعد…"></textarea>
-          <div class="row">
-            <span id="countline">هذا الطلب يُحسب من رصيدك</span>
-            <button id="send" class="btn" style="padding:9px 18px">إرسال</button>
-          </div>
+        <div class="panel-head"><h2>ملفي</h2><span class="badge gold" id="reqstate">—</span></div>
+        <div class="panel-body" id="fileinfo">
+          <p class="muted" style="font-size:13px">اختر طلبًا من القائمة.</p>
         </div>
       </main>
 
@@ -137,27 +132,30 @@ async function loadReqs(){
 async function openReq(r){
   STATE.sel=r;
   document.getElementById("caseref").textContent="ملف رقم "+(r.case_ref||"—");
-  document.getElementById("composer").hidden=false;
-  const conv=document.getElementById("conv"); conv.innerHTML='<p class="muted" style="font-size:13px">جارٍ تحميل الملف…</p>';
-  const msgs=await api(`/rest/v1/messages?select=id,direction,body,disclaimer,created_at,author_kind&request_id=eq.${r.id}&order=created_at.asc`);
-  let html="";
-  if(!msgs.length) html+='<p class="muted" style="font-size:13px">لا رسائل في هذا الطلب بعد.</p>';
-  for(const m of msgs){
-    let st=null; try{ st=await api("/rest/v1/rpc/message_state",{method:"POST",body:JSON.stringify({p_message:m.id})}); }catch(e){}
-    const label = st ? st.label : "جاري مراجعة المستشار";
-    const basis = (st&&st.basis&&st.basis.length)
-      ? `<div class="basis"><b>الأساس القانوني:</b> ${st.basis.map(c=>`${esc(c.source)}${c.article?"، المادة "+esc(c.article):""}${c.quote?` — «${esc(c.quote)}»`:""}`).join(" · ")}</div>` : "";
-    const disc = m.disclaimer?`<div class="disc">${esc(m.disclaimer)}</div>`:"";
-    const avatar = m.direction==="out" ? '<div class="avatar" style="width:34px;height:34px;font-size:12px">أ.ع</div>' : '<div class="avatar" style="width:34px;height:34px;font-size:12px;background:#e6eaf0;color:#41506a">أنت</div>';
-    html+=`<div class="msg ${m.direction}">${avatar}<div style="min-width:0">
-      <div class="who">${m.direction==="out"?"المساعد القانوني":"أنت"} · ${tm(m.created_at)}</div>
-      <div class="bub">${esc(m.body)}${basis}${disc}
-      ${m.direction==="out"?`<div class="state ${label==="تمت المراجعة"?"ok":"wait"}">${label}</div>`:""}</div></div></div>`;
+  document.getElementById("reqstate").textContent = r.status==="approved" ? "تمت المراجعة" : "جاري مراجعة المستشار";
+  const box=document.getElementById("fileinfo");
+  box.innerHTML='<p class="muted" style="font-size:13px">جارٍ تحميل الملف…</p>';
+  const msgs=await api(`/rest/v1/messages?select=id,direction,body,created_at,author_kind&request_id=eq.${r.id}&order=created_at.desc`);
+  let lastState="لا رسائل بعد";
+  if(msgs.length){
+    const last=msgs[0];
+    if(last.direction==="out"){
+      try{ const st=await api("/rest/v1/rpc/message_state",{method:"POST",body:JSON.stringify({p_message:last.id})}); lastState=st.label; }catch(e){}
+    } else { lastState="آخر رسالة منك"; }
   }
-  if(msgs.length && msgs[msgs.length-1].direction==="out"){
-    html+=`<div class="chips"><button class="chip">وإزاي أثبت الإنذار؟</button><button class="chip">هل مدة التقادم اتحركت؟</button><button class="chip">عايز أعرف مصاريف القضية</button></div>`;
-  }
-  conv.innerHTML=html; loadDocs(r);
+  const subject=(r.answers&&(r.answers.subject||r.answers.q1))||"طلب";
+  box.innerHTML=`
+    <h3 style="margin:0 0 4px;font-size:17px;font-weight:600">${esc(subject)}</h3>
+    <div class="muted" style="font-size:12.5px;margin-bottom:14px">فُتح ${new Date(r.created_at).toLocaleDateString("ar-EG")} · ${ar(msgs.length)} رسالة · آخر حالة: ${esc(lastState)}</div>
+    <div class="kv" style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff">
+      <div style="padding:10px 12px"><dt>رقم الملف</dt><dd>${esc(r.case_ref||"—")}</dd></div>
+      <div style="padding:10px 12px"><dt>حالة الطلب</dt><dd>${r.status==="approved"?"تمت المراجعة":"جاري مراجعة المستشار"}</dd></div>
+      <div style="padding:10px 12px;border-bottom:0"><dt>محوّل للمستشار</dt><dd>${r.escalated_at?new Date(r.escalated_at).toLocaleString("ar-EG"):"لسه"}</dd></div>
+    </div>
+    <a class="btn dark" style="width:100%;margin-top:16px" href="/ayman/chat/">افتح المحادثة</a>
+    <div class="muted" style="font-size:11.5px;margin-top:8px">المحادثة في صفحة مستقلة، وملفك ومستنداتك هنا.</div>`;
+  loadDocs(r);
+  loadReqState();
 }
 async function loadDocs(r){
   const box=document.getElementById("docs"), badge=document.getElementById("doccount");
