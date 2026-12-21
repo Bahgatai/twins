@@ -177,7 +177,7 @@ async function loadDocs(r){
   }
   box.innerHTML=html;
 }
-document.getElementById("export").onclick=async e=>{
+const expBtn=document.getElementById("export"); if(expBtn) expBtn.onclick=async e=>{
   e.preventDefault(); if(!STATE.sel) return;
   const s=await api("/rest/v1/rpc/file_summary",{method:"POST",body:JSON.stringify({p_request:STATE.sel.id})});
   const rows=(s.messages||[]).map(m=>`<div style="margin:0 0 18px">
@@ -192,13 +192,13 @@ document.getElementById("export").onclick=async e=>{
   <hr style="border:0;border-top:1px solid #e3e8ef;margin:20px 0"><small>هذا الملخص يعرض ما روجع واعتُمد وما هو قيد المراجعة. الرأي النهائي للمستشار.</small></body></html>`);
   w.document.close(); w.print();
 };
-document.getElementById("send").onclick=async()=>{
+const sendBtn=document.getElementById("send"); if(sendBtn) sendBtn.onclick=async()=>{
   const body=document.getElementById("newbody").value.trim(); if(!body||!STATE.sel) return;
   try{ await api("/rest/v1/messages",{method:"POST",body:JSON.stringify({office_id:AYMAN,request_id:STATE.sel.id,direction:"in",author_kind:"client",body})});
     document.getElementById("newbody").value=""; openReq(STATE.sel);
   }catch(e){ alert("لم يُرسل: "+e.message); }
 };
-document.getElementById("escalate").onclick=async()=>{
+const escBtn=document.getElementById("escalate"); if(escBtn) escBtn.onclick=async()=>{
   if(!STATE.sel) return;
   const btn=document.getElementById("escalate"), msg=document.getElementById("escstate");
   btn.disabled=true; btn.textContent="جارٍ التحويل…";
@@ -214,7 +214,7 @@ async function loadReqState(){
   const r=await api(`/rest/v1/requests?select=escalated_at&id=eq.${STATE.sel.id}`);
   if(r&&r[0]&&r[0].escalated_at){ document.getElementById("escstate").textContent="محوّل للمستشار بتاريخ "+new Date(r[0].escalated_at).toLocaleString("ar-EG"); }
 }
-document.getElementById("q").oninput=e=>{const q=e.target.value.trim();
+const qBox=document.getElementById("q"); if(qBox) qBox.oninput=e=>{const q=e.target.value.trim();
   [...document.querySelectorAll("#past li")].forEach(li=>{li.style.display=(!q||li.innerText.includes(q))?"":"none";});};
 if(localStorage.getItem("twins_tok")){ TOK=localStorage.getItem("twins_tok"); start(); }
 </script></body></html>
